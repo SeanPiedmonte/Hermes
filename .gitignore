@@ -72,3 +72,6 @@ test-data
 data
 hermes
 *.rdi
+
+out.txt
+*.dSYM
