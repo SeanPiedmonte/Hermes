@@ -113,7 +113,7 @@ int main(int argc, char **argv) {
         } else if (res == ERROR_TRUNCATED_MESSAGE) {
         }
 
-        print_message(&msg);
+        //print_message(&msg);
         i++;
     } while (pos && i < 2);
 }
