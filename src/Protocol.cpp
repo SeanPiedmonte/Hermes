@@ -86,8 +86,8 @@ Message zero_msg(void) {
 }
 
 int main(int argc, char **argv) {
-    u64 pos = 0;
-    i32 res = 0;
+    u64 pos = 0, buf_pos;
+    Result res = {0,0};
     i32 i   = 0;
     u8 buffer[HOT_BUFFER_SIZE];
     u8 truncated_buffer[sizeof(u16)]; 
@@ -108,12 +108,14 @@ int main(int argc, char **argv) {
     do {
         pos = read_to_memory_from_file(infile, buffer, HOT_BUFFER_SIZE);
         res = process_message(buffer, pos, &msg, truncated_buffer);
-        if (res != ERROR_TRUNCATED_MESSAGE && res) {
+        if (res.error != ERROR_TRUNCATED_MESSAGE && res.error) {
             return 1;
-        } else if (res == ERROR_TRUNCATED_MESSAGE) {
+        } else if (res.error == ERROR_TRUNCATED_MESSAGE) {
+            buf_pos = res.buf_pos;
+            while (buf_pos < pos) {
+                truncated_buffer[i++] = buffer[buf_pos++];
+            }
         }
-
-        //print_message(&msg);
         i++;
     } while (pos && i < 2);
 }

@@ -1,27 +1,31 @@
 #include "Parser.h"
 #include "StockType.h"
 
-i32 parse_header(u8 *buffer, u64 len, u64 offset, Message *msg) {
-    i32 res = 0;
+Result parse_header(u8 *buffer, u64 len, u64 offset, Message *msg) {
+    Result res = {0,0};
     if (len - offset < 13 && len - offset != 0) {
-        return ERROR_TRUNCATED_MESSAGE;
+        res.error = ERROR_TRUNCATED_MESSAGE;
+        res.buf_pos = offset;
+        return res; 
     } else if (len - offset == 0) {
-        return ERROR_ZERO_HEADER_LEN;
+        res.error = ERROR_ZERO_HEADER_LEN;
+        return res;
     }
     
     msg->Length = static_cast<u16>((buffer[offset] << 8) | buffer[offset+1]);
     msg->Type = (MessageType)buffer[offset+2];
     msg->StockLocate = static_cast<u16>(buffer[offset+4] << 8 | buffer[offset+3]);
-    msg->TrackingNumber = be16_conv(buffer[offset+5], buffer[offset+6]);
-    msg->Timestamp = be48_conv(&buffer[offset+7]);
+    msg->TrackingNumber = be16_extract(buffer[offset+5], buffer[offset+6]);
+    msg->Timestamp = be48_extract(&buffer[offset+7]);
     return res;
 }
 
-i32 extract_stock(u8 *buffer, u64 len, u64 offset, u8 *stock) {
+Result extract_stock(u8 *buffer, u64 len, u64 offset, u8 *stock) {
     u64 i = 0;
-    i32 res = 0;
+    Result res = {0,0};
     if (len < 8) {
-        return 1;
+        res.error = 1;
+        return res;
     }
    
     // having to take in all 8 bytes while I figure out why the ' ' portion is nonexistent
@@ -33,13 +37,13 @@ i32 extract_stock(u8 *buffer, u64 len, u64 offset, u8 *stock) {
     return res;
 }
 
-i32 parse_add_message(u8 *buffer, u64 len, u64 offset, Message *msg) {
-    i32 res = 0;
-    msg->AddOrder.OrderReferenceNumber = be64_conv(&buffer[offset]);
+Result parse_add_message(u8 *buffer, u64 len, u64 offset, Message *msg) {
+    Result res = {0,0};
+    msg->AddOrder.OrderReferenceNumber = be64_extract(&buffer[offset]);
     msg->AddOrder.BuySellIndicator = buffer[offset+8];
-    msg->AddOrder.Shares           = be32_conv(&buffer[offset+9]);
+    msg->AddOrder.Shares           = be32_extract(&buffer[offset+9]);
     res = extract_stock(buffer, offset+12, len, msg->Stock);
-    msg->AddOrder.Price = be32_conv(&buffer[offset+21]);
+    msg->AddOrder.Price = be32_extract(&buffer[offset+21]);
     msg->AddOrder.Attribution[0] = buffer[offset+25];  
     msg->AddOrder.Attribution[1] = buffer[offset+26];  
     msg->AddOrder.Attribution[2] = buffer[offset+27];  
@@ -47,13 +51,13 @@ i32 parse_add_message(u8 *buffer, u64 len, u64 offset, Message *msg) {
     return res;
 }
 
-i32 process_message(u8 *buffer, u64 len, Message *msg, u8 *truncated_buffer) {
+Result process_message(u8 *buffer, u64 len, Message *msg, u8 *truncated_buffer) {
     u64 offset = 0; 
-    i32 res = 0;
+    Result res = {0,0};
     i32 pos = 0;
     while (offset < len) {
         res = parse_header(buffer, len, offset, msg);
-        if (res) {
+        if (res.error) {
             return res;
         }
 
@@ -62,7 +66,9 @@ i32 process_message(u8 *buffer, u64 len, Message *msg, u8 *truncated_buffer) {
             while (offset < len) {
                 truncated_buffer[pos++] = buffer[offset++];
             }
-            return ERROR_TRUNCATED_MESSAGE;
+            res.error = ERROR_TRUNCATED_MESSAGE;
+            res.buf_pos = offset;
+            return res;
         }
 
         switch (msg->Type) {
@@ -109,17 +115,17 @@ i32 process_message(u8 *buffer, u64 len, Message *msg, u8 *truncated_buffer) {
             case ADD_ORDER_NO_MPID_ATTRIBUTION_MESSAGE:
                 /*res = parse_header(buffer, len, offset, msg);
                 offset+=ITCH_HEADER_SIZE;*/
-                printf("OFFSET NO MPID: %llu\n", offset);
                 msg->Type = ADD_ORDER_NO_MPID_ATTRIBUTION_MESSAGE;
-                res = parse_add_message(buffer, len, offset+1, msg);
+                res = parse_add_message(buffer, len, offset, msg);
+                print_message(msg);
                 offset += ADD_ORDER_NO_MPID_SIZE;
                 break;
             case ADD_ORDER_MPID_ATTRIBUTION_MESSAGE:
                 /*res = parse_header(buffer, len, offset, msg);
                 offset+=ITCH_HEADER_SIZE;*/
-                printf("OFFSET MPID: %llu\n", offset);
                 msg->Type = ADD_ORDER_MPID_ATTRIBUTION_MESSAGE;
-                res = parse_add_message(buffer, len, offset+1, msg);
+                res = parse_add_message(buffer, len, offset, msg);
+                print_message(msg);
                 offset += ADD_ORDER_MPID_SIZE;
                 break;
             case ADD_ORDER_ORDER_EXECUTED_MESSAGE:

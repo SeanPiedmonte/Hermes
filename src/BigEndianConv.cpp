@@ -21,3 +21,25 @@ u64 be64_conv(u8 buf[8]) {
            static_cast<u64>((buf[3] << 24) | (buf[2] << 16)  | (buf[1] << 8) 
            | buf[0]);
 }
+
+u16 be16_extract(u8 msb, u8 lsb) {
+    return static_cast<u16>((msb << 8) | lsb);
+}
+
+u32 be32_extract(u8 buf[4]) {
+    return static_cast<u32>((buf[0] << 24) | (buf[1] << 16) | (buf[2] << 8) |
+                            buf[3]);
+}
+
+u64 be48_extract(u8 buf[6]) {
+    return (static_cast<u64>(buf[0]) << 40) | (static_cast<u64>(buf[1]) << 32) 
+            | static_cast<u64>((buf[2] << 24) | (buf[2] << 16) | (buf[3] << 8) 
+            | buf[4]);
+}
+
+u64 be64_extract(u8 buf[8]) {
+    return (static_cast<u64>(buf[0]) << 56) | (static_cast<u64>(buf[1]) << 48) |
+           (static_cast<u64>(buf[2]) << 40) | (static_cast<u64>(buf[3]) << 32) | 
+           static_cast<u64>((buf[4] << 24) | (buf[5] << 16)  | (buf[6] << 8) 
+           | buf[7]);
+}
