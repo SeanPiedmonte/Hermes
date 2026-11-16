@@ -14,7 +14,7 @@ Result parse_header(u8 *buffer, u64 len, u64 offset, Message *msg) {
     
     msg->Length = static_cast<u16>((buffer[offset] << 8) | buffer[offset+1]);
     msg->Type = (MessageType)buffer[offset+2];
-    msg->StockLocate = static_cast<u16>(buffer[offset+4] << 8 | buffer[offset+3]);
+    msg->StockLocate = static_cast<u16>(buffer[offset+3] << 8 | buffer[offset+4]);
     msg->TrackingNumber = be16_extract(buffer[offset+5], buffer[offset+6]);
     msg->Timestamp = be48_extract(&buffer[offset+7]);
     return res;
