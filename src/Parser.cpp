@@ -29,10 +29,13 @@ Result extract_stock(u8 *buffer, u64 len, u64 offset, u8 *stock) {
     }
    
     // having to take in all 8 bytes while I figure out why the ' ' portion is nonexistent
+    printf("Buffer: %llu\n", offset);
     while (/*buffer[offset+i] != ' ' &&*/ i < 8) {
+        printf("%02x ", buffer[offset+i]);
         stock[i] = buffer[offset+i];
         i++;
     }
+    printf("\n");
     stock[i] = '\0';
     return res;
 }
@@ -42,7 +45,7 @@ Result parse_add_message(u8 *buffer, u64 len, u64 offset, Message *msg) {
     msg->AddOrder.OrderReferenceNumber = be64_extract(&buffer[offset]);
     msg->AddOrder.BuySellIndicator = buffer[offset+8];
     msg->AddOrder.Shares           = be32_extract(&buffer[offset+9]);
-    res = extract_stock(buffer, offset+12, len, msg->Stock);
+    res = extract_stock(buffer, len, offset+13, msg->Stock);
     msg->AddOrder.Price = be32_extract(&buffer[offset+21]);
     msg->AddOrder.Attribution[0] = buffer[offset+25];  
     msg->AddOrder.Attribution[1] = buffer[offset+26];  
