@@ -3,7 +3,7 @@
 Handoff notes for switching between the Mac and the Linux box. Update the
 "Right now" and "Next steps" sections before you switch machines.
 
-Last updated: 2026-11-28 (Mac)
+Last updated: 2026-11-28 (Linux)
 
 ## Right now
 
@@ -20,13 +20,22 @@ file (mmap or fread)  ->  packetizer  ->  decode_packet(const u8* pkt, size_t le
 UDP socket (later)    ------------------>  decode_packet(const u8* pkt, size_t len)
 ```
 
+Linux session (2026-11-28): no code written yet. Planned the MoldUDP64 side
+and the output buffer design; see "MoldUDP64 design notes" below. Working
+tree has uncommitted changes: `HOT_BUFFER_SIZE` parenthesized,
+`MAX_ITCH50_MSG_SIZE 52` added, `truncated_buffer` resized to 52 bytes.
+
 ## Next steps
 
 1. Write the packetizer: walk the 2-byte length-prefixed messages, group them
    into packets of at most 1472 bytes (1452 bytes of message blocks), always
    split on message boundaries, and prepend a 20-byte MoldUDP64 header.
-2. Turn `process_message` into `decode_packet`: parse the header, loop
-   `count` times, no truncation/carry-over branch.
+   One fixed session ID per file (e.g. `"20251212  "`), `seq` starts at 1,
+   `seq += count` per packet. Optionally emit heartbeats and a final
+   `count = 0xFFFF` end-of-session packet.
+2. Turn `process_message` into a block decoder with a caller-owned output
+   buffer (see "Output buffer" below), no truncation/carry-over branch. Keep
+   Mold header parsing in the replayer shim, not in the decode function.
 3. Rerun the three multi-buffer fixtures through the packetizer and compare
    with `tools/compare_adds.py`.
 4. Fix the `F` print bug in `print_message` (see Known bugs).
@@ -38,6 +47,7 @@ UDP socket (later)    ------------------>  decode_packet(const u8* pkt, size_t l
     tail into it overwrites `main`'s stack. This caused the SIGBUS at the
     `truncated_buffer[i++] = buffer[buf_pos++];` line and the exit code 48 on
     `multi_03`. Needs to be at least 52 bytes (64 is fine).
+    (Resized to `MAX_ITCH50_MSG_SIZE` in the uncommitted Linux changes.)
   - `i` is used both as the loop counter (`i < 2`) and as the copy index, so
     at most 2 chunks are read.
   - Leftover bytes are never moved to the front of `buffer` before the next
@@ -66,7 +76,25 @@ UDP socket (later)    ------------------>  decode_packet(const u8* pkt, size_t l
 The printed counts equal the number of Adds that fit fully in the first
 chunk.
 
+## Last test results (Linux, 16 KB buffer)
+
+Full per-message check (type, length, all Add Order fields). Every message
+before the first 16 KB boundary matches; everything after it fails.
+
+| Fixture | Messages | Correct before desync |
+|---|---:|---:|
+| multi_01_2.5_buffers_0400 | 2,346 | 457 |
+| multi_02_10_buffers_0930 | 9,961 | 530 (then exits 0 silently) |
+| multi_03_100_buffers_1300 | 103,989 | 671 |
+
+ASan (`-fsanitize=address,undefined`) confirmed the `truncated_buffer`
+stack-buffer-overflow at `src/Parser.cpp:74`. The test harness
+(`test_multi.py`) lived in the Linux scratchpad and is not in the repo.
+
 ## Mac vs Linux differences
+
+- **Fixture path.** On Linux the fixtures are in `test-data/fixtures/`, not
+  `data/fixtures/`.
 
 - **Buffer size differs.** `HOT_BUFFER_SIZE` is L1D/2: 32 KB on Apple
   Silicon, 16 KB on x86-64 (`include/Protocol.h`). Chunk edges fall in
@@ -153,6 +181,68 @@ python3 -I tools/compare_adds.py data/fixtures/multi_buffer/multi_01_2.5_buffers
   - The spec sets no maximum packet size ("determined by the sender"). Plan:
     1472-byte packets in the replayer, 2048-byte receive slots, check
     `MSG_TRUNC` on live receive.
+
+## MoldUDP64 design notes
+
+- **Sessions.** The session ID plus sequence number identify one message
+  exactly. A session is usually one trading day; numbering restarts at 1 per
+  session. Its job on live UDP: gap detection (`seq > expected`), dropping
+  duplicates (`seq < expected`), A/B feed arbitration, detecting a restart or
+  failover (the ID changes), and retransmission requests.
+- **Sessions barely matter for file replay** (one sender, no loss, no
+  restarts). Still write a realistic header so the code carries over to the
+  live feed unchanged, and so the replayer can later inject session changes,
+  gaps and duplicates to test the transport layer.
+- **Layering.** The README puts MoldUDP64 sequencing and gap recovery in the
+  feed-transport library. Hermes should only walk the message blocks
+  (`decode_blocks(blocks, len, ...)`) and never look at session or seq.
+- **Packet kinds:** data (`count` 1..0xFFFE), heartbeat (`count == 0`),
+  end of session (`count == 0xFFFF`). Retransmission requests use the same
+  20-byte shape but go to the rewinder, so they are never received on
+  multicast.
+- **Messages per packet** (1500 MTU, IPv4: 1472 UDP payload, 1452 bytes of
+  blocks; block = 2-byte length + message):
+  - smallest ITCH message (`S`/`W`, 12 bytes): 1452 / 14 = **103 max**
+  - all `D` (19): 69; all `A` (36): 38; all `I` (50): 27
+  - zero-length blocks (legal Mold, no ITCH data): 726
+  - IPv6 (1432 bytes of blocks): 102
+  - The `u16` count never limits this. Loop on bytes
+    (`offset + 2 + len <= packet_len`), never trust `count` alone.
+- **Protocol identification.** MoldUDP64 carries any payload (other Nasdaq
+  feeds, options, bonds, other exchanges' ITCH variants). Nothing in the packet
+  says "ITCH 5.0". The protocol is decided by configuration (multicast group
+  and port from the exchange spec) and by filtering on source IP and port.
+  Hermes's type-byte and fixed-length checks are a safety net: count failures
+  per type and treat a high rate as a config error.
+
+## Output buffer
+
+- **The caller owns the storage**; Hermes never allocates.
+
+  ```cpp
+  struct DecodeResult { size_t decoded; size_t consumed; int error; };
+  DecodeResult decode_blocks(const u8* blocks, size_t len,
+                             Message* out, size_t out_cap);  // or std::span<Message>
+  ```
+
+  When the buffer is full, return `BUFFER_FULL` plus `consumed` so the caller
+  can drain it and resume. Never overflow.
+- **Sizing helper for clients** (the Mold spec has no maximum packet size, so
+  don't hard-code 103):
+
+  ```cpp
+  constexpr size_t max_msgs_for(size_t max_packet_bytes) {
+      return (max_packet_bytes - 20) / 14;  // smallest ITCH msg 12 + 2-byte length
+  }
+  ```
+
+  `sizeof(Message)` is 88 bytes (align 8) on Linux x86-64; check it on the
+  Mac. 1472-byte packets: 103 slots, 9.1 KB. 2048-byte slots: 144, 12.7 KB.
+  9000 jumbo: 641, 56 KB. Zero-length blocks produce no `Message`, so they
+  use no slot.
+- **Longer term:** the Phase 1 handler interface (`handler.on_add(msg)`,
+  compile-time dispatch) removes the buffer entirely. Messages get used while
+  hot, and "fill an array" becomes just one handler.
 
 ## Decisions
 
