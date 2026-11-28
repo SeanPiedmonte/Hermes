@@ -75,6 +75,7 @@ void print_message(Message *msg) {
 Message zero_msg(void) {
     Message msg = {
         .TrackingNumber = 0,
+        .Length = 0,
         .Timestamp = 0,
         .Stock = {0},
         .Type = NONE,
