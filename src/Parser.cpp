@@ -63,16 +63,21 @@ Result process_message(u8 *buffer, u64 len, Message *msg, u8 *truncated_buffer) 
         if (res.error) {
             return res;
         }
-
-        offset+=ITCH_HEADER_SIZE;
-        if (msg->Length > len - offset) {
+    
+        printf("MSG LENGTH: %d\n", msg->Length);
+        printf("LEN: %llu\n", 2+len);
+        printf("OFFSET: %llu\n", offset);
+        printf("LEN-OFFSET: %llu\n", (2+len) - offset);
+        if (msg->Length+2 > (len) - offset) {
             while (offset < len) {
+                printf("POS: %d, OFFSET: %llu\n", pos, offset);
                 truncated_buffer[pos++] = buffer[offset++];
             }
             res.error = ERROR_TRUNCATED_MESSAGE;
             res.buf_pos = offset;
             return res;
         }
+        offset+=ITCH_HEADER_SIZE;
 
         switch (msg->Type) {
             case SYSTEM_EVENT_MESSAGE:
