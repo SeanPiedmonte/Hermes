@@ -24,7 +24,8 @@
     #endif
 #endif
 
-#define HOT_BUFFER_SIZE L1D_CACHE_SIZE / 2
+#define HOT_BUFFER_SIZE (L1D_CACHE_SIZE / 2)
+#define MAX_ITCH50_MSG_SIZE 52
 
 // Easier to work with type definitions
 typedef uint8_t  u8;
