@@ -64,7 +64,7 @@ Result process_message(u8 *buffer, u64 len, Message *msg, u8 *truncated_buffer) 
             return res;
         }
     
-        printf("MSG LENGTH: %d\n", msg->Length);
+        /*printf("MSG LENGTH: %d\n", msg->Length);
         printf("LEN: %llu\n", 2+len);
         printf("OFFSET: %llu\n", offset);
         printf("LEN-OFFSET: %llu\n", (2+len) - offset);
@@ -76,7 +76,7 @@ Result process_message(u8 *buffer, u64 len, Message *msg, u8 *truncated_buffer) 
             res.error = ERROR_TRUNCATED_MESSAGE;
             res.buf_pos = offset;
             return res;
-        }
+        }*/
         offset+=ITCH_HEADER_SIZE;
 
         switch (msg->Type) {

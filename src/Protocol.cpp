@@ -89,7 +89,7 @@ int main(int argc, char **argv) {
     u64 pos = 0, buf_pos;
     Result res = {0,0};
     i32 i   = 0;
-    u8 buffer[HOT_BUFFER_SIZE];
+    u8 buffer[HOT_BUFFER_SIZE]; // 64 extra bytes due to the 
     u8 truncated_buffer[sizeof(u16)]; 
     char *infile_str;
     FILE *infile;
