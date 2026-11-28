@@ -34,6 +34,9 @@ dependency.
   else's) formatter. Hermes never prints on the hot path.
 - **Measured.** Throughput (messages/sec) and, later, per-message latency
   percentiles are recorded in Release builds with hardware listed.
+- **Limited AI Usage.** AI usage will be kept to a minimum as I look to hand
+  write code. AI usage will be limited to verifying test cases for decode to
+  help with my hand scanning of large binary files.
 
 ## Non-goals
 
