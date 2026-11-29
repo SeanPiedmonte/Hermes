@@ -3,6 +3,7 @@
 
 #include "Protocol.h"
 #include "Reader.h"
+#include <string.h>
 
 #define PKT_SIZE 1500
 
