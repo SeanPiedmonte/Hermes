@@ -4,9 +4,13 @@
 #include "Protocol.h"
 #include "Reader.h"
 
+#define PKT_SIZE 1500
+
 typedef struct Packet {
     u8 *buffer;
     u64 size;
 } Packet;
-    
+
+Packet packetize(u8 *buffer, u64 size);
+
 #endif
