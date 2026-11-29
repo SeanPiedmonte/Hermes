@@ -107,7 +107,7 @@ int main(int argc, char **argv) {
 
     do {
         pos = read_to_memory_from_file(infile, buffer, HOT_BUFFER_SIZE);
-        res = process_pkt(buffer, pos, &msg, 103);
+        res = process_pkt(buffer, pos, msg, 103);
         if (res) {
             return 1;
         }

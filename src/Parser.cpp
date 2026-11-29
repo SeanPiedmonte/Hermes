@@ -25,7 +25,7 @@ i32 extract_stock(u8 *buffer, u64 len, u64 offset, u8 *stock) {
     }
    
     // having to take in all 8 bytes while I figure out why the ' ' portion is nonexistent
-    printf("Buffer: %lu\n", offset);
+    printf("Buffer: %llu\n", offset);
     while (/*buffer[offset+i] != ' ' &&*/ i < 8) {
         printf("%02x ", buffer[offset+i]);
         stock[i] = buffer[offset+i];
@@ -118,7 +118,7 @@ i32 process_message(u8 *buffer, u64 len, u64 *offset, Message *msg) {
             /*res = parse_header(buffer, len, offset, msg);
               offset+=ITCH_HEADER_SIZE;*/
             msg->Type = ADD_ORDER_NO_MPID_ATTRIBUTION_MESSAGE;
-            res = parse_add_message(buffer, len, offset, msg);
+            res = parse_add_message(buffer, len, *offset, msg);
             print_message(msg);
             offset += ADD_ORDER_NO_MPID_SIZE;
             break;
@@ -126,7 +126,7 @@ i32 process_message(u8 *buffer, u64 len, u64 *offset, Message *msg) {
             /*res = parse_header(buffer, len, offset, msg);
               offset+=ITCH_HEADER_SIZE;*/
             msg->Type = ADD_ORDER_MPID_ATTRIBUTION_MESSAGE;
-            res = parse_add_message(buffer, len, offset, msg);
+            res = parse_add_message(buffer, len, *offset, msg);
             print_message(msg);
             offset += ADD_ORDER_MPID_SIZE;
             break;
