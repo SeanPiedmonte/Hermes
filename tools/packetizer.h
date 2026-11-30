@@ -12,6 +12,6 @@ typedef struct Packet {
     u64 size;
 } Packet;
 
-Packet packetize(u8 *buffer, u64 size);
+Packet packetize(u8 *buffer, u64 size, u8 *pkt_buf, u64 pkt_size);
 
 #endif

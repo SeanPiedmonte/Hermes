@@ -92,6 +92,7 @@ int main(int argc, char **argv) {
     i32 res = 0;
     i32 i   = 0;
     u8 buffer[HOT_BUFFER_SIZE];
+    u8 pkt_buf[PKT_SIZE];
     char *infile_str;
     FILE *infile;
     Message msg[103];
@@ -112,7 +113,7 @@ int main(int argc, char **argv) {
         read_to_memory_from_file(infile, buffer, HOT_BUFFER_SIZE);
     
         while (pos < HOT_BUFFER_SIZE && i < 1) {
-            pkt = packetize(buffer+pos, HOT_BUFFER_SIZE-pos);
+            pkt = packetize(buffer+pos, HOT_BUFFER_SIZE-pos, pkt_buf, PKT_SIZE);
             if (pkt.size == 0) {
                 continue;
             }
