@@ -138,6 +138,34 @@ Fixture layout:
   This day has no N, O, W, h, or B messages, so there are no rpii or dlcr files.
 - `multi_buffer/multi_01_2.5_buffers_0400`, `multi_02_10_buffers_0930`,
   `multi_03_100_buffers_1300`.
+- `test_sets/`: per-type and mixed files, with expected counts in
+  `test_sets/MANIFEST.md` (tables) and `test_sets/manifest.json`. Regenerate
+  (about 17 minutes) and check:
+
+  ```bash
+  python3 -I tools/make_test_sets.py data/S121225-v50.txt data/fixtures/test_sets
+  ```
+
+  ```bash
+  python3 -I tools/verify_test_sets.py data/fixtures/test_sets
+  ```
+
+  - `by_type/<T>_<name>/<T>_{1,10,100,1000,10000}.itch`: the first N
+    messages of one type. Rare types stop early; `_all` holds every one.
+  - `mixed/slice_<time>_{100,1000,10000,100000}.itch`: consecutive real
+    stream at 00:00, 07:00, 09:30, 12:00, 15:59, 17:00.
+  - `mixed/every_type_{1,10,100}.itch`: up to N of each of the 18 types
+    present, round-robin.
+  - `mixed/random_1000_seed1.itch`, `random_10000_seed2.itch`: random
+    draw, equal weight per type.
+  - Day total is 923,744,247 messages across 18 types, which is the number
+    a full-day `stats` run must match.
+
+Per-type counts for any fixture, against hermes output:
+
+```bash
+python3 -I tools/check_counts.py <fixture.itch> out.clean.txt
+```
 
 ## Build and test
 
