@@ -3,6 +3,7 @@
 #include "Parser.h"
 #include "Reader.h"
 #include "Error.h"
+#include "packetizer.h"
 
 void print_message(Message *msg) {
     switch (msg->Type) {
@@ -94,6 +95,7 @@ int main(int argc, char **argv) {
     char *infile_str;
     FILE *infile;
     Message msg[103];
+    Packet pkt;
     if (argc != 2) {
         printf("USAGE ./hermes <stream>\n");
         return 1;
@@ -106,10 +108,21 @@ int main(int argc, char **argv) {
     }
 
     do {
-        pos = read_to_memory_from_file(infile, buffer, HOT_BUFFER_SIZE);
-        res = process_pkt(buffer, pos, msg, 103);
-        if (res) {
-            return 1;
+        pos = 0;
+        read_to_memory_from_file(infile, buffer, HOT_BUFFER_SIZE);
+    
+        while (pos < HOT_BUFFER_SIZE) {
+            pkt = packetize(buffer+pos, HOT_BUFFER_SIZE-pos);
+            if (pkt.size == 0) {
+                continue;
+            }
+
+            res = process_pkt(pkt.buffer, pkt.size, msg, 103);
+            if (res) {
+                return 1;
+            }
+
+            pos+=pkt.size;
         }
 
         i++;
