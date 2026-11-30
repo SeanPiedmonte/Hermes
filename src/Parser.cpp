@@ -56,7 +56,7 @@ i32 process_pkt(u8 *buffer, u64 len, Message *msg, u64 msg_size) {
     printf("LEN: %llu\n", len);
     while (offset < len && msg_count < msg_size) {
         printf("OFFSET: %llu\n", offset);
-        printf("BUFFER 0: %02x, 1: %02x, 2: %02x\n", buffer[0], buffer[1], buffer[2]);
+        printf("BUFFER 0: %02x, 1: %02x, 2: %02x, 3: %02x\n", buffer[0], buffer[1], buffer[2], buffer[3]);
         res = process_message(buffer, len, &offset, &msg[msg_count]);
         if (res) {
             return res;
