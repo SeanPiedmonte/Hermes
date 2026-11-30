@@ -68,8 +68,6 @@ vcpkg_installed/
 Testing/
 .cache/
 
-test-data
-data
 hermes
 *.rdi
 
@@ -77,3 +75,5 @@ out.txt
 *.dSYM
 
 .DS_Store
+
+S121225-v50.txt

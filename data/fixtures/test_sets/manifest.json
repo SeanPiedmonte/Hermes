@@ -1,0 +1,1124 @@
+{
+ "day": {
+  "source": "S121225-v50.txt",
+  "messages": 923744247,
+  "bytes": 29388234703,
+  "counts": {
+   "S": 6,
+   "R": 12137,
+   "H": 12344,
+   "Y": 12645,
+   "L": 271780,
+   "V": 1,
+   "W": 0,
+   "K": 3,
+   "J": 170,
+   "h": 0,
+   "A": 326961520,
+   "F": 3659468,
+   "E": 16892741,
+   "C": 533097,
+   "X": 13171185,
+   "D": 316558570,
+   "U": 232182245,
+   "P": 7453788,
+   "Q": 24364,
+   "B": 0,
+   "I": 5998183,
+   "N": 0,
+   "O": 0
+  },
+  "unknown_types": {}
+ },
+ "files": {
+  "by_type/S_system_event/S_1.itch": {
+   "messages": 1,
+   "bytes": 14,
+   "counts": {
+    "S": 1
+   },
+   "note": "first 1 S messages of the day"
+  },
+  "by_type/S_system_event/S_all.itch": {
+   "messages": 6,
+   "bytes": 84,
+   "counts": {
+    "S": 6
+   },
+   "note": "all 6 S messages of the day"
+  },
+  "by_type/R_stock_directory/R_1.itch": {
+   "messages": 1,
+   "bytes": 41,
+   "counts": {
+    "R": 1
+   },
+   "note": "first 1 R messages of the day"
+  },
+  "by_type/R_stock_directory/R_10.itch": {
+   "messages": 10,
+   "bytes": 410,
+   "counts": {
+    "R": 10
+   },
+   "note": "first 10 R messages of the day"
+  },
+  "by_type/R_stock_directory/R_100.itch": {
+   "messages": 100,
+   "bytes": 4100,
+   "counts": {
+    "R": 100
+   },
+   "note": "first 100 R messages of the day"
+  },
+  "by_type/R_stock_directory/R_1000.itch": {
+   "messages": 1000,
+   "bytes": 41000,
+   "counts": {
+    "R": 1000
+   },
+   "note": "first 1000 R messages of the day"
+  },
+  "by_type/R_stock_directory/R_10000.itch": {
+   "messages": 10000,
+   "bytes": 410000,
+   "counts": {
+    "R": 10000
+   },
+   "note": "first 10000 R messages of the day"
+  },
+  "by_type/H_stock_trading_action/H_1.itch": {
+   "messages": 1,
+   "bytes": 27,
+   "counts": {
+    "H": 1
+   },
+   "note": "first 1 H messages of the day"
+  },
+  "by_type/H_stock_trading_action/H_10.itch": {
+   "messages": 10,
+   "bytes": 270,
+   "counts": {
+    "H": 10
+   },
+   "note": "first 10 H messages of the day"
+  },
+  "by_type/H_stock_trading_action/H_100.itch": {
+   "messages": 100,
+   "bytes": 2700,
+   "counts": {
+    "H": 100
+   },
+   "note": "first 100 H messages of the day"
+  },
+  "by_type/H_stock_trading_action/H_1000.itch": {
+   "messages": 1000,
+   "bytes": 27000,
+   "counts": {
+    "H": 1000
+   },
+   "note": "first 1000 H messages of the day"
+  },
+  "by_type/H_stock_trading_action/H_10000.itch": {
+   "messages": 10000,
+   "bytes": 270000,
+   "counts": {
+    "H": 10000
+   },
+   "note": "first 10000 H messages of the day"
+  },
+  "by_type/Y_reg_sho_restriction/Y_1.itch": {
+   "messages": 1,
+   "bytes": 22,
+   "counts": {
+    "Y": 1
+   },
+   "note": "first 1 Y messages of the day"
+  },
+  "by_type/Y_reg_sho_restriction/Y_10.itch": {
+   "messages": 10,
+   "bytes": 220,
+   "counts": {
+    "Y": 10
+   },
+   "note": "first 10 Y messages of the day"
+  },
+  "by_type/Y_reg_sho_restriction/Y_100.itch": {
+   "messages": 100,
+   "bytes": 2200,
+   "counts": {
+    "Y": 100
+   },
+   "note": "first 100 Y messages of the day"
+  },
+  "by_type/Y_reg_sho_restriction/Y_1000.itch": {
+   "messages": 1000,
+   "bytes": 22000,
+   "counts": {
+    "Y": 1000
+   },
+   "note": "first 1000 Y messages of the day"
+  },
+  "by_type/Y_reg_sho_restriction/Y_10000.itch": {
+   "messages": 10000,
+   "bytes": 220000,
+   "counts": {
+    "Y": 10000
+   },
+   "note": "first 10000 Y messages of the day"
+  },
+  "by_type/L_market_participant_position/L_1.itch": {
+   "messages": 1,
+   "bytes": 28,
+   "counts": {
+    "L": 1
+   },
+   "note": "first 1 L messages of the day"
+  },
+  "by_type/L_market_participant_position/L_10.itch": {
+   "messages": 10,
+   "bytes": 280,
+   "counts": {
+    "L": 10
+   },
+   "note": "first 10 L messages of the day"
+  },
+  "by_type/L_market_participant_position/L_100.itch": {
+   "messages": 100,
+   "bytes": 2800,
+   "counts": {
+    "L": 100
+   },
+   "note": "first 100 L messages of the day"
+  },
+  "by_type/L_market_participant_position/L_1000.itch": {
+   "messages": 1000,
+   "bytes": 28000,
+   "counts": {
+    "L": 1000
+   },
+   "note": "first 1000 L messages of the day"
+  },
+  "by_type/L_market_participant_position/L_10000.itch": {
+   "messages": 10000,
+   "bytes": 280000,
+   "counts": {
+    "L": 10000
+   },
+   "note": "first 10000 L messages of the day"
+  },
+  "by_type/V_mwcb_decline_level/V_1.itch": {
+   "messages": 1,
+   "bytes": 37,
+   "counts": {
+    "V": 1
+   },
+   "note": "first 1 V messages of the day"
+  },
+  "by_type/K_ipo_quoting_period_update/K_1.itch": {
+   "messages": 1,
+   "bytes": 30,
+   "counts": {
+    "K": 1
+   },
+   "note": "first 1 K messages of the day"
+  },
+  "by_type/K_ipo_quoting_period_update/K_all.itch": {
+   "messages": 3,
+   "bytes": 90,
+   "counts": {
+    "K": 3
+   },
+   "note": "all 3 K messages of the day"
+  },
+  "by_type/J_luld_auction_collar/J_1.itch": {
+   "messages": 1,
+   "bytes": 37,
+   "counts": {
+    "J": 1
+   },
+   "note": "first 1 J messages of the day"
+  },
+  "by_type/J_luld_auction_collar/J_10.itch": {
+   "messages": 10,
+   "bytes": 370,
+   "counts": {
+    "J": 10
+   },
+   "note": "first 10 J messages of the day"
+  },
+  "by_type/J_luld_auction_collar/J_100.itch": {
+   "messages": 100,
+   "bytes": 3700,
+   "counts": {
+    "J": 100
+   },
+   "note": "first 100 J messages of the day"
+  },
+  "by_type/J_luld_auction_collar/J_all.itch": {
+   "messages": 170,
+   "bytes": 6290,
+   "counts": {
+    "J": 170
+   },
+   "note": "all 170 J messages of the day"
+  },
+  "by_type/A_add_order/A_1.itch": {
+   "messages": 1,
+   "bytes": 38,
+   "counts": {
+    "A": 1
+   },
+   "note": "first 1 A messages of the day"
+  },
+  "by_type/A_add_order/A_10.itch": {
+   "messages": 10,
+   "bytes": 380,
+   "counts": {
+    "A": 10
+   },
+   "note": "first 10 A messages of the day"
+  },
+  "by_type/A_add_order/A_100.itch": {
+   "messages": 100,
+   "bytes": 3800,
+   "counts": {
+    "A": 100
+   },
+   "note": "first 100 A messages of the day"
+  },
+  "by_type/A_add_order/A_1000.itch": {
+   "messages": 1000,
+   "bytes": 38000,
+   "counts": {
+    "A": 1000
+   },
+   "note": "first 1000 A messages of the day"
+  },
+  "by_type/A_add_order/A_10000.itch": {
+   "messages": 10000,
+   "bytes": 380000,
+   "counts": {
+    "A": 10000
+   },
+   "note": "first 10000 A messages of the day"
+  },
+  "by_type/F_add_order_mpid/F_1.itch": {
+   "messages": 1,
+   "bytes": 42,
+   "counts": {
+    "F": 1
+   },
+   "note": "first 1 F messages of the day"
+  },
+  "by_type/F_add_order_mpid/F_10.itch": {
+   "messages": 10,
+   "bytes": 420,
+   "counts": {
+    "F": 10
+   },
+   "note": "first 10 F messages of the day"
+  },
+  "by_type/F_add_order_mpid/F_100.itch": {
+   "messages": 100,
+   "bytes": 4200,
+   "counts": {
+    "F": 100
+   },
+   "note": "first 100 F messages of the day"
+  },
+  "by_type/F_add_order_mpid/F_1000.itch": {
+   "messages": 1000,
+   "bytes": 42000,
+   "counts": {
+    "F": 1000
+   },
+   "note": "first 1000 F messages of the day"
+  },
+  "by_type/F_add_order_mpid/F_10000.itch": {
+   "messages": 10000,
+   "bytes": 420000,
+   "counts": {
+    "F": 10000
+   },
+   "note": "first 10000 F messages of the day"
+  },
+  "by_type/E_order_executed/E_1.itch": {
+   "messages": 1,
+   "bytes": 33,
+   "counts": {
+    "E": 1
+   },
+   "note": "first 1 E messages of the day"
+  },
+  "by_type/E_order_executed/E_10.itch": {
+   "messages": 10,
+   "bytes": 330,
+   "counts": {
+    "E": 10
+   },
+   "note": "first 10 E messages of the day"
+  },
+  "by_type/E_order_executed/E_100.itch": {
+   "messages": 100,
+   "bytes": 3300,
+   "counts": {
+    "E": 100
+   },
+   "note": "first 100 E messages of the day"
+  },
+  "by_type/E_order_executed/E_1000.itch": {
+   "messages": 1000,
+   "bytes": 33000,
+   "counts": {
+    "E": 1000
+   },
+   "note": "first 1000 E messages of the day"
+  },
+  "by_type/E_order_executed/E_10000.itch": {
+   "messages": 10000,
+   "bytes": 330000,
+   "counts": {
+    "E": 10000
+   },
+   "note": "first 10000 E messages of the day"
+  },
+  "by_type/C_order_executed_with_price/C_1.itch": {
+   "messages": 1,
+   "bytes": 38,
+   "counts": {
+    "C": 1
+   },
+   "note": "first 1 C messages of the day"
+  },
+  "by_type/C_order_executed_with_price/C_10.itch": {
+   "messages": 10,
+   "bytes": 380,
+   "counts": {
+    "C": 10
+   },
+   "note": "first 10 C messages of the day"
+  },
+  "by_type/C_order_executed_with_price/C_100.itch": {
+   "messages": 100,
+   "bytes": 3800,
+   "counts": {
+    "C": 100
+   },
+   "note": "first 100 C messages of the day"
+  },
+  "by_type/C_order_executed_with_price/C_1000.itch": {
+   "messages": 1000,
+   "bytes": 38000,
+   "counts": {
+    "C": 1000
+   },
+   "note": "first 1000 C messages of the day"
+  },
+  "by_type/C_order_executed_with_price/C_10000.itch": {
+   "messages": 10000,
+   "bytes": 380000,
+   "counts": {
+    "C": 10000
+   },
+   "note": "first 10000 C messages of the day"
+  },
+  "by_type/X_order_cancel/X_1.itch": {
+   "messages": 1,
+   "bytes": 25,
+   "counts": {
+    "X": 1
+   },
+   "note": "first 1 X messages of the day"
+  },
+  "by_type/X_order_cancel/X_10.itch": {
+   "messages": 10,
+   "bytes": 250,
+   "counts": {
+    "X": 10
+   },
+   "note": "first 10 X messages of the day"
+  },
+  "by_type/X_order_cancel/X_100.itch": {
+   "messages": 100,
+   "bytes": 2500,
+   "counts": {
+    "X": 100
+   },
+   "note": "first 100 X messages of the day"
+  },
+  "by_type/X_order_cancel/X_1000.itch": {
+   "messages": 1000,
+   "bytes": 25000,
+   "counts": {
+    "X": 1000
+   },
+   "note": "first 1000 X messages of the day"
+  },
+  "by_type/X_order_cancel/X_10000.itch": {
+   "messages": 10000,
+   "bytes": 250000,
+   "counts": {
+    "X": 10000
+   },
+   "note": "first 10000 X messages of the day"
+  },
+  "by_type/D_order_delete/D_1.itch": {
+   "messages": 1,
+   "bytes": 21,
+   "counts": {
+    "D": 1
+   },
+   "note": "first 1 D messages of the day"
+  },
+  "by_type/D_order_delete/D_10.itch": {
+   "messages": 10,
+   "bytes": 210,
+   "counts": {
+    "D": 10
+   },
+   "note": "first 10 D messages of the day"
+  },
+  "by_type/D_order_delete/D_100.itch": {
+   "messages": 100,
+   "bytes": 2100,
+   "counts": {
+    "D": 100
+   },
+   "note": "first 100 D messages of the day"
+  },
+  "by_type/D_order_delete/D_1000.itch": {
+   "messages": 1000,
+   "bytes": 21000,
+   "counts": {
+    "D": 1000
+   },
+   "note": "first 1000 D messages of the day"
+  },
+  "by_type/D_order_delete/D_10000.itch": {
+   "messages": 10000,
+   "bytes": 210000,
+   "counts": {
+    "D": 10000
+   },
+   "note": "first 10000 D messages of the day"
+  },
+  "by_type/U_order_replace/U_1.itch": {
+   "messages": 1,
+   "bytes": 37,
+   "counts": {
+    "U": 1
+   },
+   "note": "first 1 U messages of the day"
+  },
+  "by_type/U_order_replace/U_10.itch": {
+   "messages": 10,
+   "bytes": 370,
+   "counts": {
+    "U": 10
+   },
+   "note": "first 10 U messages of the day"
+  },
+  "by_type/U_order_replace/U_100.itch": {
+   "messages": 100,
+   "bytes": 3700,
+   "counts": {
+    "U": 100
+   },
+   "note": "first 100 U messages of the day"
+  },
+  "by_type/U_order_replace/U_1000.itch": {
+   "messages": 1000,
+   "bytes": 37000,
+   "counts": {
+    "U": 1000
+   },
+   "note": "first 1000 U messages of the day"
+  },
+  "by_type/U_order_replace/U_10000.itch": {
+   "messages": 10000,
+   "bytes": 370000,
+   "counts": {
+    "U": 10000
+   },
+   "note": "first 10000 U messages of the day"
+  },
+  "by_type/P_trade/P_1.itch": {
+   "messages": 1,
+   "bytes": 46,
+   "counts": {
+    "P": 1
+   },
+   "note": "first 1 P messages of the day"
+  },
+  "by_type/P_trade/P_10.itch": {
+   "messages": 10,
+   "bytes": 460,
+   "counts": {
+    "P": 10
+   },
+   "note": "first 10 P messages of the day"
+  },
+  "by_type/P_trade/P_100.itch": {
+   "messages": 100,
+   "bytes": 4600,
+   "counts": {
+    "P": 100
+   },
+   "note": "first 100 P messages of the day"
+  },
+  "by_type/P_trade/P_1000.itch": {
+   "messages": 1000,
+   "bytes": 46000,
+   "counts": {
+    "P": 1000
+   },
+   "note": "first 1000 P messages of the day"
+  },
+  "by_type/P_trade/P_10000.itch": {
+   "messages": 10000,
+   "bytes": 460000,
+   "counts": {
+    "P": 10000
+   },
+   "note": "first 10000 P messages of the day"
+  },
+  "by_type/Q_cross_trade/Q_1.itch": {
+   "messages": 1,
+   "bytes": 42,
+   "counts": {
+    "Q": 1
+   },
+   "note": "first 1 Q messages of the day"
+  },
+  "by_type/Q_cross_trade/Q_10.itch": {
+   "messages": 10,
+   "bytes": 420,
+   "counts": {
+    "Q": 10
+   },
+   "note": "first 10 Q messages of the day"
+  },
+  "by_type/Q_cross_trade/Q_100.itch": {
+   "messages": 100,
+   "bytes": 4200,
+   "counts": {
+    "Q": 100
+   },
+   "note": "first 100 Q messages of the day"
+  },
+  "by_type/Q_cross_trade/Q_1000.itch": {
+   "messages": 1000,
+   "bytes": 42000,
+   "counts": {
+    "Q": 1000
+   },
+   "note": "first 1000 Q messages of the day"
+  },
+  "by_type/Q_cross_trade/Q_10000.itch": {
+   "messages": 10000,
+   "bytes": 420000,
+   "counts": {
+    "Q": 10000
+   },
+   "note": "first 10000 Q messages of the day"
+  },
+  "by_type/I_noii/I_1.itch": {
+   "messages": 1,
+   "bytes": 52,
+   "counts": {
+    "I": 1
+   },
+   "note": "first 1 I messages of the day"
+  },
+  "by_type/I_noii/I_10.itch": {
+   "messages": 10,
+   "bytes": 520,
+   "counts": {
+    "I": 10
+   },
+   "note": "first 10 I messages of the day"
+  },
+  "by_type/I_noii/I_100.itch": {
+   "messages": 100,
+   "bytes": 5200,
+   "counts": {
+    "I": 100
+   },
+   "note": "first 100 I messages of the day"
+  },
+  "by_type/I_noii/I_1000.itch": {
+   "messages": 1000,
+   "bytes": 52000,
+   "counts": {
+    "I": 1000
+   },
+   "note": "first 1000 I messages of the day"
+  },
+  "by_type/I_noii/I_10000.itch": {
+   "messages": 10000,
+   "bytes": 520000,
+   "counts": {
+    "I": 10000
+   },
+   "note": "first 10000 I messages of the day"
+  },
+  "mixed/slice_0000_start_of_day_100.itch": {
+   "messages": 100,
+   "bytes": 4040,
+   "counts": {
+    "S": 1,
+    "R": 97,
+    "H": 1,
+    "Y": 1
+   },
+   "note": "100 consecutive messages from source offset 0, first timestamp 03:01:29.228827478"
+  },
+  "mixed/slice_0000_start_of_day_1000.itch": {
+   "messages": 1000,
+   "bytes": 39917,
+   "counts": {
+    "S": 1,
+    "R": 935,
+    "H": 32,
+    "Y": 32
+   },
+   "note": "1000 consecutive messages from source offset 0, first timestamp 03:01:29.228827478"
+  },
+  "mixed/slice_0000_start_of_day_10000.itch": {
+   "messages": 10000,
+   "bytes": 384893,
+   "counts": {
+    "S": 1,
+    "R": 8479,
+    "H": 760,
+    "Y": 760
+   },
+   "note": "10000 consecutive messages from source offset 0, first timestamp 03:01:29.228827478"
+  },
+  "mixed/slice_0000_start_of_day_100000.itch": {
+   "messages": 100000,
+   "bytes": 2872899,
+   "counts": {
+    "S": 1,
+    "R": 12137,
+    "H": 12124,
+    "Y": 12124,
+    "L": 63614
+   },
+   "note": "100000 consecutive messages from source offset 0, first timestamp 03:01:29.228827478"
+  },
+  "mixed/slice_0700_premarket_100.itch": {
+   "messages": 100,
+   "bytes": 3430,
+   "counts": {
+    "A": 78,
+    "X": 1,
+    "D": 21
+   },
+   "note": "100 consecutive messages from source offset 348689103, first timestamp 07:00:00.000140420"
+  },
+  "mixed/slice_0700_premarket_1000.itch": {
+   "messages": 1000,
+   "bytes": 29718,
+   "counts": {
+    "A": 502,
+    "E": 1,
+    "X": 18,
+    "D": 475,
+    "P": 4
+   },
+   "note": "1000 consecutive messages from source offset 348689103, first timestamp 07:00:00.000140420"
+  },
+  "mixed/slice_0700_premarket_10000.itch": {
+   "messages": 10000,
+   "bytes": 295928,
+   "counts": {
+    "A": 4938,
+    "E": 35,
+    "X": 43,
+    "D": 4923,
+    "U": 15,
+    "P": 46
+   },
+   "note": "10000 consecutive messages from source offset 348689103, first timestamp 07:00:00.000140420"
+  },
+  "mixed/slice_0700_premarket_100000.itch": {
+   "messages": 100000,
+   "bytes": 3177699,
+   "counts": {
+    "V": 1,
+    "A": 60137,
+    "F": 1,
+    "E": 1023,
+    "X": 1579,
+    "D": 35375,
+    "U": 1151,
+    "P": 733
+   },
+   "note": "100000 consecutive messages from source offset 348689103, first timestamp 07:00:00.000140420"
+  },
+  "mixed/slice_0930_market_open_100.itch": {
+   "messages": 100,
+   "bytes": 3843,
+   "counts": {
+    "S": 1,
+    "A": 58,
+    "F": 9,
+    "E": 1,
+    "D": 6,
+    "U": 12,
+    "P": 2,
+    "Q": 2,
+    "I": 9
+   },
+   "note": "100 consecutive messages from source offset 881536978, first timestamp 09:30:00.000000407"
+  },
+  "mixed/slice_0930_market_open_1000.itch": {
+   "messages": 1000,
+   "bytes": 34532,
+   "counts": {
+    "S": 1,
+    "A": 478,
+    "F": 55,
+    "E": 9,
+    "X": 27,
+    "D": 214,
+    "U": 156,
+    "P": 44,
+    "Q": 5,
+    "I": 11
+   },
+   "note": "1000 consecutive messages from source offset 881536978, first timestamp 09:30:00.000000407"
+  },
+  "mixed/slice_0930_market_open_10000.itch": {
+   "messages": 10000,
+   "bytes": 353335,
+   "counts": {
+    "S": 1,
+    "A": 4886,
+    "F": 943,
+    "E": 78,
+    "C": 3,
+    "X": 96,
+    "D": 1759,
+    "U": 1888,
+    "P": 183,
+    "Q": 73,
+    "I": 90
+   },
+   "note": "10000 consecutive messages from source offset 881536978, first timestamp 09:30:00.000000407"
+  },
+  "mixed/slice_0930_market_open_100000.itch": {
+   "messages": 100000,
+   "bytes": 3734906,
+   "counts": {
+    "S": 1,
+    "Y": 3,
+    "A": 39756,
+    "F": 29522,
+    "E": 559,
+    "C": 85,
+    "X": 276,
+    "D": 11041,
+    "U": 15956,
+    "P": 433,
+    "Q": 969,
+    "I": 1399
+   },
+   "note": "100000 consecutive messages from source offset 881536978, first timestamp 09:30:00.000000407"
+  },
+  "mixed/slice_1200_midday_100.itch": {
+   "messages": 100,
+   "bytes": 2868,
+   "counts": {
+    "A": 35,
+    "X": 1,
+    "D": 54,
+    "U": 9,
+    "P": 1
+   },
+   "note": "100 consecutive messages from source offset 15945329562, first timestamp 12:00:00.000001604"
+  },
+  "mixed/slice_1200_midday_1000.itch": {
+   "messages": 1000,
+   "bytes": 29403,
+   "counts": {
+    "A": 267,
+    "F": 1,
+    "E": 9,
+    "X": 10,
+    "D": 486,
+    "U": 220,
+    "P": 7
+   },
+   "note": "1000 consecutive messages from source offset 15945329562, first timestamp 12:00:00.000001604"
+  },
+  "mixed/slice_1200_midday_10000.itch": {
+   "messages": 10000,
+   "bytes": 311864,
+   "counts": {
+    "A": 3190,
+    "F": 14,
+    "E": 141,
+    "C": 6,
+    "X": 122,
+    "D": 3730,
+    "U": 2763,
+    "P": 34
+   },
+   "note": "10000 consecutive messages from source offset 15945329562, first timestamp 12:00:00.000001604"
+  },
+  "mixed/slice_1200_midday_100000.itch": {
+   "messages": 100000,
+   "bytes": 3163924,
+   "counts": {
+    "A": 34291,
+    "F": 116,
+    "E": 1346,
+    "C": 42,
+    "X": 1274,
+    "D": 34638,
+    "U": 27862,
+    "P": 429,
+    "I": 2
+   },
+   "note": "100000 consecutive messages from source offset 15945329562, first timestamp 12:00:00.000001604"
+  },
+  "mixed/slice_1559_close_100.itch": {
+   "messages": 100,
+   "bytes": 3145,
+   "counts": {
+    "A": 21,
+    "E": 2,
+    "D": 52,
+    "U": 7,
+    "P": 1,
+    "I": 17
+   },
+   "note": "100 consecutive messages from source offset 28833444849, first timestamp 15:59:00.000000999"
+  },
+  "mixed/slice_1559_close_1000.itch": {
+   "messages": 1000,
+   "bytes": 32060,
+   "counts": {
+    "A": 283,
+    "E": 135,
+    "C": 3,
+    "X": 14,
+    "D": 372,
+    "U": 65,
+    "P": 81,
+    "I": 47
+   },
+   "note": "1000 consecutive messages from source offset 28833444849, first timestamp 15:59:00.000000999"
+  },
+  "mixed/slice_1559_close_10000.itch": {
+   "messages": 10000,
+   "bytes": 339123,
+   "counts": {
+    "A": 3318,
+    "F": 8,
+    "E": 821,
+    "C": 28,
+    "X": 79,
+    "D": 2737,
+    "U": 1884,
+    "P": 519,
+    "I": 606
+   },
+   "note": "10000 consecutive messages from source offset 28833444849, first timestamp 15:59:00.000000999"
+  },
+  "mixed/slice_1559_close_100000.itch": {
+   "messages": 100000,
+   "bytes": 3462112,
+   "counts": {
+    "A": 27776,
+    "F": 64,
+    "E": 6260,
+    "C": 228,
+    "X": 798,
+    "D": 27656,
+    "U": 21876,
+    "P": 3205,
+    "I": 12137
+   },
+   "note": "100000 consecutive messages from source offset 28833444849, first timestamp 15:59:00.000000999"
+  },
+  "mixed/slice_1700_after_hours_100.itch": {
+   "messages": 100,
+   "bytes": 2230,
+   "counts": {
+    "A": 6,
+    "X": 3,
+    "D": 90,
+    "U": 1
+   },
+   "note": "100 consecutive messages from source offset 29299474793, first timestamp 17:00:00.000000396"
+  },
+  "mixed/slice_1700_after_hours_1000.itch": {
+   "messages": 1000,
+   "bytes": 27188,
+   "counts": {
+    "A": 325,
+    "E": 30,
+    "X": 17,
+    "D": 615,
+    "U": 10,
+    "P": 3
+   },
+   "note": "1000 consecutive messages from source offset 29299474793, first timestamp 17:00:00.000000396"
+  },
+  "mixed/slice_1700_after_hours_10000.itch": {
+   "messages": 10000,
+   "bytes": 281972,
+   "counts": {
+    "A": 3900,
+    "E": 157,
+    "X": 439,
+    "D": 5404,
+    "U": 52,
+    "P": 48
+   },
+   "note": "10000 consecutive messages from source offset 29299474793, first timestamp 17:00:00.000000396"
+  },
+  "mixed/slice_1700_after_hours_100000.itch": {
+   "messages": 100000,
+   "bytes": 2985547,
+   "counts": {
+    "A": 48136,
+    "E": 2351,
+    "X": 2231,
+    "D": 45992,
+    "U": 239,
+    "P": 1051
+   },
+   "note": "100000 consecutive messages from source offset 29299474793, first timestamp 17:00:00.000000396"
+  },
+  "mixed/every_type_1.itch": {
+   "messages": 18,
+   "bytes": 610,
+   "counts": {
+    "S": 1,
+    "R": 1,
+    "H": 1,
+    "Y": 1,
+    "L": 1,
+    "V": 1,
+    "K": 1,
+    "J": 1,
+    "A": 1,
+    "F": 1,
+    "E": 1,
+    "C": 1,
+    "X": 1,
+    "D": 1,
+    "U": 1,
+    "P": 1,
+    "Q": 1,
+    "I": 1
+   },
+   "note": "up to 1 of each type present, interleaved round-robin"
+  },
+  "mixed/every_type_10.itch": {
+   "messages": 160,
+   "bytes": 5501,
+   "counts": {
+    "S": 6,
+    "R": 10,
+    "H": 10,
+    "Y": 10,
+    "L": 10,
+    "V": 1,
+    "K": 3,
+    "J": 10,
+    "A": 10,
+    "F": 10,
+    "E": 10,
+    "C": 10,
+    "X": 10,
+    "D": 10,
+    "U": 10,
+    "P": 10,
+    "Q": 10,
+    "I": 10
+   },
+   "note": "up to 10 of each type present, interleaved round-robin"
+  },
+  "mixed/every_type_100.itch": {
+   "messages": 1510,
+   "bytes": 53111,
+   "counts": {
+    "S": 6,
+    "R": 100,
+    "H": 100,
+    "Y": 100,
+    "L": 100,
+    "V": 1,
+    "K": 3,
+    "J": 100,
+    "A": 100,
+    "F": 100,
+    "E": 100,
+    "C": 100,
+    "X": 100,
+    "D": 100,
+    "U": 100,
+    "P": 100,
+    "Q": 100,
+    "I": 100
+   },
+   "note": "up to 100 of each type present, interleaved round-robin"
+  },
+  "mixed/random_1000_seed1.itch": {
+   "messages": 1000,
+   "bytes": 33814,
+   "counts": {
+    "S": 65,
+    "R": 51,
+    "H": 57,
+    "Y": 54,
+    "L": 59,
+    "V": 48,
+    "K": 44,
+    "J": 48,
+    "A": 61,
+    "F": 64,
+    "E": 59,
+    "C": 48,
+    "X": 61,
+    "D": 54,
+    "U": 46,
+    "P": 43,
+    "Q": 73,
+    "I": 65
+   },
+   "note": "1000 messages, type chosen uniformly, then a message from that type's first-10000 pool, random.Random(1)"
+  },
+  "mixed/random_10000_seed2.itch": {
+   "messages": 10000,
+   "bytes": 337966,
+   "counts": {
+    "S": 570,
+    "R": 574,
+    "H": 554,
+    "Y": 549,
+    "L": 559,
+    "V": 518,
+    "K": 583,
+    "J": 540,
+    "A": 582,
+    "F": 584,
+    "E": 534,
+    "C": 542,
+    "X": 539,
+    "D": 586,
+    "U": 561,
+    "P": 547,
+    "Q": 549,
+    "I": 529
+   },
+   "note": "10000 messages, type chosen uniformly, then a message from that type's first-10000 pool, random.Random(2)"
+  }
+ }
+}

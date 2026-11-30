@@ -65,8 +65,9 @@ def main(fix, out):
         print(f"\nmismatch add #{i} (fixture offset {t[i]['file_off']}):")
         for f in diffs:
             print(f"  {f}: expected={t[i][f]!r} got={p[i].get(f)!r}")
-    print(f"\nlast add: expected ref={t[-1]['OrderReferenceNumber']} "
-          f"got ref={p[-1].get('OrderReferenceNumber') if p else None}")
+    if t:
+        print(f"\nlast add: expected ref={t[-1]['OrderReferenceNumber']} "
+              f"got ref={p[-1].get('OrderReferenceNumber') if p else None}")
     print("RESULT:", "PASS" if not bad and len(t) == len(p) else f"FAIL ({len(bad)} adds differ)")
 
 if __name__ == "__main__":
