@@ -107,11 +107,11 @@ int main(int argc, char **argv) {
         return -1;
     }
 
-    do {
+    //do {
         pos = 0;
         read_to_memory_from_file(infile, buffer, HOT_BUFFER_SIZE);
     
-        while (pos < HOT_BUFFER_SIZE) {
+        while (pos < HOT_BUFFER_SIZE && i < 1) {
             pkt = packetize(buffer+pos, HOT_BUFFER_SIZE-pos);
             if (pkt.size == 0) {
                 continue;
@@ -123,8 +123,10 @@ int main(int argc, char **argv) {
             }
 
             pos+=pkt.size;
+            printf("PKT_SIZE: %llu\n", pkt.size);
+            printf("POS: %llu\n", pos);
+        i++;
         }
 
-        i++;
-    } while (pos && i < 2);
+    //} while (pos && i < 2);
 }

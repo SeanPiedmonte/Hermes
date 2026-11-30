@@ -18,7 +18,7 @@ Packet packetize(u8 *buffer, u64 size) {
         }
 
         offset+=2;
-        memcpy(pkt.buffer, buffer+offset, itch_size);
+        memcpy(pkt.buffer+2, buffer+offset, itch_size);
         offset+=itch_size;
     }
 
