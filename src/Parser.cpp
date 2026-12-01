@@ -61,6 +61,7 @@ i32 process_pkt(u8 *buffer, u64 len, Message *msg, u64 msg_size) {
         if (res) {
             return res;
         }
+        msg_count++;
     }
 
     return res;
@@ -122,7 +123,7 @@ i32 process_message(u8 *buffer, u64 len, u64 *offset, Message *msg) {
               offset+=ITCH_HEADER_SIZE;*/
             msg->Type = ADD_ORDER_NO_MPID_ATTRIBUTION_MESSAGE;
             res = parse_add_message(buffer, len, *offset, msg);
-            print_message(msg);
+            //print_message(msg);
             (*offset) += ADD_ORDER_NO_MPID_SIZE;
             break;
         case ADD_ORDER_MPID_ATTRIBUTION_MESSAGE:
@@ -130,7 +131,7 @@ i32 process_message(u8 *buffer, u64 len, u64 *offset, Message *msg) {
               offset+=ITCH_HEADER_SIZE;*/
             msg->Type = ADD_ORDER_MPID_ATTRIBUTION_MESSAGE;
             res = parse_add_message(buffer, len, *offset, msg);
-            print_message(msg);
+            //print_message(msg);
             (*offset) += ADD_ORDER_MPID_SIZE;
             break;
         case ADD_ORDER_ORDER_EXECUTED_MESSAGE:

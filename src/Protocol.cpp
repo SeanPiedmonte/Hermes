@@ -128,6 +128,11 @@ int main(int argc, char **argv) {
             printf("POS: %llu\n", pos);
         i++;
         }
-
+    
+    i = 0;
+    while (i < 103) {
+        print_message(&(msg[i]));
+        i++;
+    }
     //} while (pos && i < 2);
 }
