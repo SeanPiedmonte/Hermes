@@ -88,7 +88,7 @@ Message zero_msg(void) {
 }
 
 int main(int argc, char **argv) {
-    u64 pos = 0, leftover = 0, buf_size = 0;
+    u64 pos = 0, leftover = 0, buf_size = 0, filled = 0;
     Result res = {Res,0,{0}};
     u64 i   = 0;
     u8 buffer[HOT_BUFFER_SIZE];
@@ -109,11 +109,11 @@ int main(int argc, char **argv) {
     }
 
     do {
-        pos = 0;
-        leftover = 0;
+        filled = 0;
         buf_size = read_to_memory_from_file(infile, buffer+leftover, HOT_BUFFER_SIZE-leftover);
-        while (pos < buf_size) {
-            pkt = packetize(buffer+pos, HOT_BUFFER_SIZE-pos, pkt_buf, PKT_SIZE);
+        filled = buf_size + leftover;
+        while (pos < filled) {
+            pkt = packetize(buffer+pos, filled-pos, pkt_buf, PKT_SIZE);
             if (pkt.size == 0) {
                 break;
             }
@@ -128,10 +128,11 @@ int main(int argc, char **argv) {
                 print_message(&(msg[i]));
                 i++;
             }
+            i = 0;
         }
-        leftover = HOT_BUFFER_SIZE - pos;
-        shift_leftover(buffer, HOT_BUFFER_SIZE, leftover);
-        i = 0;
-    } while (buf_size || leftover);
+        leftover = filled - pos;
+        shift_leftover(buffer, filled, leftover);
+        pos = 0;
+    } while (filled);
     
 }
