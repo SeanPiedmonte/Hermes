@@ -12,7 +12,7 @@ Packet packetize(u8 *buffer, u64 size, u8 *pkt_buf, u64 pkt_size) {
         itch_size = static_cast<u16>((buffer[offset] << 8)) | buffer[offset+1];
         pkt.buffer[offset] = buffer[offset];
         pkt.buffer[offset+1] = buffer[offset+1];
-        if (itch_size > (pkt_size - offset) || itch_size > (size - offset)) {
+        if (itch_size+2 > (pkt_size - offset) || itch_size+2 > (size - offset)) {
             break;
         }
 
@@ -27,7 +27,7 @@ Packet packetize(u8 *buffer, u64 size, u8 *pkt_buf, u64 pkt_size) {
 
 i32 shift_leftover(u8 *buffer, u64 size, u64 leftover) {
     i32 res = 0, i = 0; 
-    u64 pos = leftover;
+    u64 pos = size-leftover;
     while (pos < size) {
         buffer[i] = buffer[pos];
         pos++;
