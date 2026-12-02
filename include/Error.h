@@ -4,6 +4,7 @@
 #include <stdint.h>
 
 #define ERROR_NEG_HEADER_LEN 1
+#define ERROR_MESSAGE_OVERFLOW 2
 
 enum ResType {
     Res,

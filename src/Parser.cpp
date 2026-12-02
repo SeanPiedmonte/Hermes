@@ -3,12 +3,17 @@
 
 i32 parse_header(u8 *buffer, u64 len, u64 offset, Message *msg) {
     i32 res = 0;
-    if (len - offset == 0) {
+    if (len - offset == 0 || offset + 2 + ITCH_HEADER_SIZE > len) {
         res = ERROR_NEG_HEADER_LEN;
         return res;
     }
     
     msg->Length = static_cast<u16>((buffer[offset] << 8) | buffer[offset+1]);
+    if (offset + 2 + msg->Length > len) {
+        res = ERROR_MESSAGE_OVERFLOW;
+        return res;
+    }
+
     msg->Type = (MessageType)buffer[offset+2];
     msg->StockLocate = static_cast<u16>(buffer[offset+3] << 8 | buffer[offset+4]);
     msg->TrackingNumber = be16_extract(buffer[offset+5], buffer[offset+6]);
