@@ -13,5 +13,6 @@ typedef struct Packet {
 } Packet;
 
 Packet packetize(u8 *buffer, u64 size, u8 *pkt_buf, u64 pkt_size);
+i32 shift_leftover(u8 *buffer, u64 size, u64 leftover);
 
 #endif

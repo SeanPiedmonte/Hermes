@@ -24,3 +24,13 @@ Packet packetize(u8 *buffer, u64 size, u8 *pkt_buf, u64 pkt_size) {
     pkt.size = offset;
     return pkt;
 }
+
+i32 shift_leftover(u8 *buffer, u64 size, u64 leftover) {
+    i32 res = 0, i = 0, pos = leftover;
+    while (pos < size) {
+        buffer[i] = buffer[pos];
+        pos++;
+        i++;
+    }
+    return res;
+}

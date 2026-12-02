@@ -88,7 +88,7 @@ Message zero_msg(void) {
 }
 
 int main(int argc, char **argv) {
-    u64 pos = 0;
+    u64 pos = 0, leftover = 0;
     Result res = {Res,0,0};
     i32 i   = 0;
     u8 buffer[HOT_BUFFER_SIZE];
@@ -108,25 +108,28 @@ int main(int argc, char **argv) {
         return -1;
     }
 
-    pos = 0;
-    read_to_memory_from_file(infile, buffer, HOT_BUFFER_SIZE);
+    while (read_to_memory_from_file(infile, buffer+leftover, HOT_BUFFER_SIZE-leftover)) {
+        pos = 0;
+        leftover = 0;
+        while (pos < HOT_BUFFER_SIZE) {
+            pkt = packetize(buffer+pos, HOT_BUFFER_SIZE-pos, pkt_buf, PKT_SIZE);
+            if (pkt.size == 0) {
+                break;
+            }
 
-    while (pos < HOT_BUFFER_SIZE) {
-        pkt = packetize(buffer+pos, HOT_BUFFER_SIZE-pos, pkt_buf, PKT_SIZE);
-        if (pkt.size == 0) {
-            continue;
-        }
+            res = process_pkt(pkt.buffer, pkt.size, msg, 103);
+            if (res.error) {
+                return 1;
+            }
 
-        res = process_pkt(pkt.buffer, pkt.size, msg, 103);
-        if (res.error) {
-            return 1;
+            pos+=pkt.size;
+            while (i < res.msg_count) {
+                print_message(&(msg[i]));
+                i++;
+            }
         }
-
-        pos+=pkt.size;
-        while (i < res.msg_count) {
-            print_message(&(msg[i]));
-            i++;
-        }
+        leftover = HOT_BUFFER_SIZE - pos;
+        shift_leftover(buffer, HOT_BUFFER_SIZE, leftover);
     }
     
     i = 0;
