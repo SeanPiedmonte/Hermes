@@ -1,6 +1,8 @@
 #ifndef ERROR_H
 #define ERROR_H
 
+#include <stdint.h>
+
 #define ERROR_NEG_HEADER_LEN 1
 
 enum ResType {
@@ -10,10 +12,10 @@ enum ResType {
 
 typedef struct Result {
     ResType type;
-    int error;
+    int32_t error;
     union {
-        unsigned char none;
-        int msg_count;
+        uint8_t  none;
+        uint64_t msg_count;
     };
 } Result;
 

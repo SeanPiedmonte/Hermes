@@ -48,7 +48,7 @@ i32 parse_add_message(u8 *buffer, u64 len, u64 offset, Message *msg) {
 }
 
 Result process_pkt(u8 *buffer, u64 len, Message *msg, u64 msg_size) {
-    Result res = {0, 0};
+    Result res = {Res, 0, {0}};
     u64 msg_count = 0, offset = 0; 
     while (offset < len && msg_count < msg_size) {
         res.error = process_message(buffer, len, &offset, &msg[msg_count]);

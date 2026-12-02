@@ -26,7 +26,8 @@ Packet packetize(u8 *buffer, u64 size, u8 *pkt_buf, u64 pkt_size) {
 }
 
 i32 shift_leftover(u8 *buffer, u64 size, u64 leftover) {
-    i32 res = 0, i = 0, pos = leftover;
+    i32 res = 0, i = 0; 
+    u64 pos = leftover;
     while (pos < size) {
         buffer[i] = buffer[pos];
         pos++;

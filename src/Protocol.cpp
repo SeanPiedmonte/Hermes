@@ -89,7 +89,7 @@ Message zero_msg(void) {
 
 int main(int argc, char **argv) {
     u64 pos = 0, leftover = 0;
-    Result res = {Res,0,0};
+    Result res = {Res,0,{0}};
     i32 i   = 0;
     u8 buffer[HOT_BUFFER_SIZE];
     u8 pkt_buf[PKT_SIZE];
