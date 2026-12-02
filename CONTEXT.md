@@ -3,93 +3,145 @@
 Handoff notes for switching between the Mac and the Linux box. Update the
 "Right now" and "Next steps" sections before you switch machines.
 
-Last updated: 2026-11-28 (Linux)
+Last updated: 2026-12-01 (Mac)
 
 ## Right now
 
-Getting the decoder to handle input that spans more than one read buffer.
-Single-buffer decoding is correct: `single_02` matches all 469 Add Orders on
-every field. Multi-buffer files only decode the first chunk.
+Phase 0, about week 3 of 8. The file loop and packetizer work: `main` reads
+the file in `HOT_BUFFER_SIZE` chunks, carries partial messages over, cuts
+1500-byte packets with `tools/packetizer.cpp`, and decodes each with
+`process_pkt`. The packetizer is a test harness only; the real transport layer
+(Phase 3/4) will hand the decoder buffers of whole ITCH messages, so a file
+that ends in a truncated message is allowed to hang.
 
-Decided direction: instead of finishing the `fread` carry-over logic, move to a
-**MoldUDP64 packet replayer**, so the decoder only ever sees whole packets,
-exactly like the live UDP feed.
+`parse_header` now checks that the header and the whole message fit in the
+buffer before reading. `be64_extract` sign-extension bug is fixed (uncommitted
+as of this update).
 
-```
-file (mmap or fread)  ->  packetizer  ->  decode_packet(const u8* pkt, size_t len)
-UDP socket (later)    ------------------>  decode_packet(const u8* pkt, size_t len)
-```
-
-Linux session (2026-11-28): no code written yet. Planned the MoldUDP64 side
-and the output buffer design; see "MoldUDP64 design notes" below. Working
-tree has uncommitted changes: `HOT_BUFFER_SIZE` parenthesized,
-`MAX_ITCH50_MSG_SIZE 52` added, `truncated_buffer` resized to 52 bytes.
+Last full check (Mac, UBSan): all 51 test-set and single-buffer files decode
+with correct per-type counts. `A_10000` matches on every Add field. `F_10000`
+fails only on side, which is the `print_message` bug below.
 
 ## Next steps
 
-1. Write the packetizer: walk the 2-byte length-prefixed messages, group them
-   into packets of at most 1472 bytes (1452 bytes of message blocks), always
-   split on message boundaries, and prepend a 20-byte MoldUDP64 header.
-   One fixed session ID per file (e.g. `"20251212  "`), `seq` starts at 1,
-   `seq += count` per packet. Optionally emit heartbeats and a final
-   `count = 0xFFFF` end-of-session packet.
-2. Turn `process_message` into a block decoder with a caller-owned output
-   buffer (see "Output buffer" below), no truncation/carry-over branch. Keep
-   Mold header parsing in the replayer shim, not in the decode function.
-3. Rerun the three multi-buffer fixtures through the packetizer and compare
-   with `tools/compare_adds.py`.
-4. Fix the `F` print bug in `print_message` (see Known bugs).
+1. **Write tests for the Add decode and the byte extract functions.** Nothing
+   in `test/` runs yet; `test/add_tests/single_pkt_test.cpp` is a stub and
+   treats a successful read as an error (`read_to_memory_from_file` returns
+   bytes read).
+   - `be16_extract`, `be32_extract`, `be48_extract`, `be64_extract`: all-0x00,
+     all-0xFF, a byte-position pattern (`01 23 45 67 89 ab cd ef` ->
+     `0x0123456789abcdef`), and a high bit in each byte (e.g. `00 00 00 00 80
+     00 00 01` -> `0x80000001`, the case that exposed the be64 bug).
+   - `parse_add_message` / Add decode: golden tests from hand-checked bytes
+     for both `A` and `F`, every field (ref, side, shares, stock, price,
+     attribution for `F`). Use `data/fixtures/test_sets/by_type/A_add_order/`
+     and `F_add_order_mpid/` for bulk checks; expected values come from
+     `tools/compare_adds.py`'s independent decode.
+   - Malformed input: length past the end of the buffer, header cut short,
+     unknown type, side byte not `B`/`S`, price above 2,000,000,000.
+2. Fix `print_message`:
+   - `F` case prints `OrderReferenceNumber` under `#ifdef __APPLE__` and
+     `BuySellIndicator` under `#else`, so each platform drops one field. Copy
+     the `A` layout; label says "NO MPID" and should say "MPID".
+   - Replace the `#ifdef __APPLE__` `%llu`/`%lu` pairs with `PRIu64`.
+   - S through h fall through into the Add case; E through O fall into
+     `default` and print "Error Not a Correct Message".
+   - Print `Attribution` with `%.4s`; it is never null-terminated.
+3. `parse_add_message` reads attribution bytes 25-28 for `A` too; an `A` body
+   is only 25 bytes, so only read them for `F`.
+4. Decode the other eight Phase 0 types (S, R, E, C, X, D, U, P), compare
+   `Length` with the spec size for each type, skip unknown types by `Length`.
+5. Run the full day and match 923,744,247 messages and the per-type counts in
+   `data/fixtures/test_sets/MANIFEST.md`. ASan run on Linux.
 
-## Known bugs (as of commit 1bbc042)
+## Phase 0: what is left
 
-- `src/Protocol.cpp` `main`:
-  - `truncated_buffer` is `u8[sizeof(u16)]`, only 2 bytes. Copying a message
-    tail into it overwrites `main`'s stack. This caused the SIGBUS at the
-    `truncated_buffer[i++] = buffer[buf_pos++];` line and the exit code 48 on
-    `multi_03`. Needs to be at least 52 bytes (64 is fine).
-    (Resized to `MAX_ITCH50_MSG_SIZE` in the uncommitted Linux changes.)
-  - `i` is used both as the loop counter (`i < 2`) and as the copy index, so
-    at most 2 chunks are read.
-  - Leftover bytes are never moved to the front of `buffer` before the next
-    `fread`, so the second chunk starts mid-message and decodes garbage.
-- `src/Protocol.cpp` `print_message`: the `ADD_ORDER_MPID_ATTRIBUTION_MESSAGE`
-  (`F`) case prints OrderReferenceNumber where BuySellIndicator should be under
-  `#ifdef __APPLE__`, and is labeled "ADD ORDER NO MPID". Causes 29 side
-  mismatches in `multi_02`. Decoding itself is fine.
-- `src/BigEndianConv.cpp` `be64_extract`: low 4 bytes still have the
-  sign-extension bug (`buf[4] << 24` promotes to `int`). Cast each byte to
-  `u64` before shifting, like `be48_extract` does.
-- Debug `printf`s are still in `extract_stock`, `be48_extract`, and
-  `process_message`. Filter them out before comparing output (see Testing).
-- The truncation check in `process_message` is now correct:
-  `msg->Length + 2 > len - offset`.
+From the Nov 13 plan (`Low-Latency C++ Quant Trading Plan.pdf`). Phase 0 is
+done when all six exit boxes are ticked.
 
-## Last test results (Mac, 32 KB buffer)
+### Exit boxes
 
-| Fixture | Adds in file | Adds printed | Fields correct |
-|---|---|---|---|
-| single_02 | 469 | 469 | all |
-| multi_01_2.5_buffers_0400 | 1780 | 739 | all 739 |
-| multi_02_10_buffers_0930 | 5432 | 373 | 344/373 (F print bug) |
-| multi_03_100_buffers_1300 | 38051 | 272 | all 272, exits 48 |
+- [ ] **A full sample day decodes end to end with zero sanitizer errors.**
+  Loop handles the whole file and test sets pass under UBSan. Left: run the
+  29 GB file; ASan run on Linux (ASan hangs on this Mac).
+- [ ] **Per-type counts match an independent parser exactly.** Matches on all
+  test sets. Left: full-day run against 923,744,247 total and the per-type
+  table in `data/fixtures/test_sets/MANIFEST.md`; a `stats` command to print it.
+- [ ] **Counting-allocator test proves zero heap allocations** in steady-state
+  decoding. Code uses only stack buffers, but there is no test.
+- [ ] **Messages per second measured in a Release build and recorded.**
+- [ ] **Explain each instruction of the assembly for one field read.** Save
+  annotated `-O0`/`-O2`/`-O3` output in `notes/`.
+- [ ] **Decoding and printing are separate layers** (bytes -> structs ->
+  formatter). `main` now decodes into `msg[]` then prints, but
+  `src/Parser.cpp` still has `printf`s and `print_message` only handles A/F.
 
-The printed counts equal the number of Adds that fit fully in the first
-chunk.
+### By week
 
-## Last test results (Linux, 16 KB buffer)
+- **Week 1 (bits, `read_be*`): mostly done.** Left: unit tests for
+  `be16/32/48/64_extract` (see Next steps 1).
+- **Week 2 (frame the file, per-type counts, clean error on truncation):
+  mostly done.** Left: full-day count. File truncation is out of scope (the
+  packetizer is a test harness); the decoder's length-past-buffer check covers
+  the malformed-input case.
+- **Week 3 (all ten types into structs, validation, golden tests): 2 of 10.**
+  Left:
+  - decode S, R, E, C, X, D, U, P into their structs
+  - `static_assert`-checked table of expected lengths; reject a `Length` that
+    does not match the type
+  - skip unknown types by `Length` (the `default` case does not advance)
+  - side must be `B` or `S`; price at most 2,000,000,000 raw ($200,000)
+  - a golden test per type from hand-checked bytes
+- **Week 4 (compile and link): not started.** CMake with a static library
+  (`libitch`), test and app targets, a sanitizer build type; move the
+  packetizer from `tools/` into `src/`/`include/`; inspect symbols with
+  `nm -C`; explain how `main.cpp` and `decoder.cpp` become one binary.
+- **Week 5 (x86-64): not started.** Compare decoder assembly at `-O0`, `-O2`,
+  `-O3`; annotate one function in `notes/`.
+- **Week 6 (performance): not started.** Remove every allocation from the
+  decode path, add the counting-allocator test (10,000+ messages, assert 0),
+  time a full day, record messages/sec.
+- **Weeks 7-8 (hardening): partly started.** Test data exists
+  (`data/fixtures/test_sets`, 108 files with expected counts). Left:
+  - malformed-input tests
+  - full-day sanitizer run and count cross-check
+  - `dump <file> [--limit N] [--type A]` (prices in dollars, timestamps as
+    `HH:MM:SS.nnnnnnnnn`), `stats <file>` (per-type counts, bytes, wall
+    time, msgs/sec), `hex <file> --offset N`
+  - README results table (msgs/sec with hardware listed)
+  - one-page Phase 0 interview story
+  - `notes/week1.md` written answers, if not done
 
-Full per-message check (type, length, all Add Order fields). Every message
-before the first 16 KB boundary matches; everything after it fails.
+### Smaller known issues
 
-| Fixture | Messages | Correct before desync |
-|---|---:|---:|
-| multi_01_2.5_buffers_0400 | 2,346 | 457 |
-| multi_02_10_buffers_0930 | 9,961 | 530 (then exits 0 silently) |
-| multi_03_100_buffers_1300 | 103,989 | 671 |
+- `msg[103]` but a 1500-byte packet with no Mold header can hold 107 of the
+  smallest messages; `process_pkt` would stop early. Use 1472-byte packets
+  with the 20-byte header, or size the array to 107.
+- Debug `printf`s in `extract_stock` and `process_message`. Filter them before
+  comparing output (see Build and test).
+- `tools/check_counts.py` lumps A and F together because the printed labels
+  are the same; split it once `print_message` labels them apart.
 
-ASan (`-fsanitize=address,undefined`) confirmed the `truncated_buffer`
-stack-buffer-overflow at `src/Parser.cpp:74`. The test harness
-(`test_multi.py`) lived in the Linux scratchpad and is not in the repo.
+## Last test results (Mac, 2026-12-01, UBSan)
+
+Code at `3feb064` plus the uncommitted `be64_extract` fix, built with
+`-Itools tools/packetizer.cpp -fsanitize=undefined`.
+
+| Files | Count | Result |
+|---|---|---|
+| `test_sets/by_type/*/*_10000`, rare-type `_all`, `V_1` | 18 | all pass |
+| `test_sets/mixed/*` (slices up to 100,000 msgs, every_type, random) | 29 | all pass |
+| `single_buffer/*` | 4 | all pass |
+
+"Pass" means per-type decoder counts match, exit 0, no UBSan errors.
+`check_counts.py` alone still reports mismatches because `print_message`
+mislabels most types; the check adjusted for that. `A_10000`: every Add field
+matches. `F_10000`: side 0/10000 (print bug), everything else matches.
+`be64_extract`: correct on all-0x00, all-0xFF, `0123456789abcdef`, and high
+bits in bytes 4 and 6.
+
+The multi-buffer results from 2026-11-28 (Mac and Linux) are obsolete: those
+bugs were fixed by the packet loop rewrite.
 
 ## Mac vs Linux differences
 
