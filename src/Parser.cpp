@@ -3,7 +3,7 @@
 
 i32 parse_header(u8 *buffer, u64 len, u64 offset, Message *msg) {
     i32 res = 0;
-    if (len - offset == 0 || offset + 2 + ITCH_HEADER_SIZE > len) {
+    if (len - offset == 0 || offset + ITCH_HEADER_SIZE > len) {
         res = ERROR_NEG_HEADER_LEN;
         return res;
     }
