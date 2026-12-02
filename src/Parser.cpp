@@ -25,13 +25,10 @@ i32 extract_stock(u8 *buffer, u64 len, u64 offset, u8 *stock) {
     }
    
     // having to take in all 8 bytes while I figure out why the ' ' portion is nonexistent
-    printf("Buffer: %llu\n", offset);
     while (/*buffer[offset+i] != ' ' &&*/ i < 8) {
-        printf("%02x ", buffer[offset+i]);
         stock[i] = buffer[offset+i];
         i++;
     }
-    printf("\n");
     stock[i] = '\0';
     return res;
 }
@@ -53,10 +50,7 @@ i32 parse_add_message(u8 *buffer, u64 len, u64 offset, Message *msg) {
 i32 process_pkt(u8 *buffer, u64 len, Message *msg, u64 msg_size) {
     i32 res = 0;
     u64 msg_count = 0, offset = 0; 
-    printf("LEN: %llu\n", len);
     while (offset < len && msg_count < msg_size) {
-        printf("OFFSET: %llu\n", offset);
-        printf("BUFFER 0: %02x, 1: %02x, 2: %02x, 3: %02x\n", buffer[0], buffer[1], buffer[2], buffer[3]);
         res = process_message(buffer, len, &offset, &msg[msg_count]);
         if (res) {
             return res;
@@ -76,7 +70,6 @@ i32 process_message(u8 *buffer, u64 len, u64 *offset, Message *msg) {
 
     (*offset)+=ITCH_HEADER_SIZE;
     
-    printf("TYPE: %02x\n", msg->Type);
     switch (msg->Type) {
         case SYSTEM_EVENT_MESSAGE:
             (*offset)++;
