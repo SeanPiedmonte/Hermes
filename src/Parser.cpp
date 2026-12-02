@@ -47,17 +47,18 @@ i32 parse_add_message(u8 *buffer, u64 len, u64 offset, Message *msg) {
     return res;
 }
 
-i32 process_pkt(u8 *buffer, u64 len, Message *msg, u64 msg_size) {
-    i32 res = 0;
+Result process_pkt(u8 *buffer, u64 len, Message *msg, u64 msg_size) {
+    Result res = {0, 0};
     u64 msg_count = 0, offset = 0; 
     while (offset < len && msg_count < msg_size) {
-        res = process_message(buffer, len, &offset, &msg[msg_count]);
-        if (res) {
+        res.error = process_message(buffer, len, &offset, &msg[msg_count]);
+        if (res.error) {
             return res;
         }
         msg_count++;
     }
 
+    res.msg_count = msg_count;
     return res;
 }
 

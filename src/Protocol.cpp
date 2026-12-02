@@ -89,7 +89,7 @@ Message zero_msg(void) {
 
 int main(int argc, char **argv) {
     u64 pos = 0;
-    i32 res = 0;
+    Result res = {Res,0,0};
     i32 i   = 0;
     u8 buffer[HOT_BUFFER_SIZE];
     u8 pkt_buf[PKT_SIZE];
@@ -108,31 +108,26 @@ int main(int argc, char **argv) {
         return -1;
     }
 
-    //do {
-        pos = 0;
-        read_to_memory_from_file(infile, buffer, HOT_BUFFER_SIZE);
-    
-        while (pos < HOT_BUFFER_SIZE && i < 1) {
-            pkt = packetize(buffer+pos, HOT_BUFFER_SIZE-pos, pkt_buf, PKT_SIZE);
-            if (pkt.size == 0) {
-                continue;
-            }
+    pos = 0;
+    read_to_memory_from_file(infile, buffer, HOT_BUFFER_SIZE);
 
-            res = process_pkt(pkt.buffer, pkt.size, msg, 103);
-            if (res) {
-                return 1;
-            }
-
-            pos+=pkt.size;
-            printf("PKT_SIZE: %llu\n", pkt.size);
-            printf("POS: %llu\n", pos);
-        i++;
+    while (pos < HOT_BUFFER_SIZE) {
+        pkt = packetize(buffer+pos, HOT_BUFFER_SIZE-pos, pkt_buf, PKT_SIZE);
+        if (pkt.size == 0) {
+            continue;
         }
+
+        res = process_pkt(pkt.buffer, pkt.size, msg, 103);
+        if (res.error) {
+            return 1;
+        }
+
+        pos+=pkt.size;
+        while (i < res.msg_count) {
+            print_message(&(msg[i]));
+            i++;
+        }
+    }
     
     i = 0;
-    while (i < 103) {
-        print_message(&(msg[i]));
-        i++;
-    }
-    //} while (pos && i < 2);
 }

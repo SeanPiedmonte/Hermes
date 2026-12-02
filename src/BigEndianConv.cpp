@@ -10,15 +10,15 @@ u32 be32_conv(u8 buf[4]) {
 }
 
 u64 be48_conv(u8 buf[6]) {
-    return (static_cast<u64>(buf[5]) << 40) | (static_cast<u64>(buf[4]) << 32) 
-            | static_cast<u64>((buf[3] << 24) | (buf[2] << 16) | (buf[1] << 8) 
+    return ((u64)(buf[5]) << 40) | ((u64)(buf[4]) << 32) 
+            | (u64)((buf[3] << 24) | (buf[2] << 16) | (buf[1] << 8) 
             | buf[0]);
 }
 
 u64 be64_conv(u8 buf[8]) {
-    return (static_cast<u64>(buf[7]) << 56) | (static_cast<u64>(buf[6]) << 48) |
-           (static_cast<u64>(buf[5]) << 40) | (static_cast<u64>(buf[4]) << 32) | 
-           static_cast<u64>((buf[3] << 24) | (buf[2] << 16)  | (buf[1] << 8) 
+    return ((u64)(buf[7]) << 56) | ((u64)(buf[6]) << 48) |
+           ((u64)(buf[5]) << 40) | ((u64)(buf[4]) << 32) | 
+           (u64)((buf[3] << 24) | (buf[2] << 16)  | (buf[1] << 8) 
            | buf[0]);
 }
 
@@ -38,8 +38,8 @@ u64 be48_extract(u8 buf[6]) {
 }
 
 u64 be64_extract(u8 buf[8]) {
-    return (static_cast<u64>(buf[0]) << 56) | (static_cast<u64>(buf[1]) << 48) |
-           (static_cast<u64>(buf[2]) << 40) | (static_cast<u64>(buf[3]) << 32) | 
-           static_cast<u64>((buf[4] << 24) | (buf[5] << 16)  | (buf[6] << 8) 
-           | buf[7]);
+    return ((u64)(buf[0]) << 56) | ((u64)(buf[1]) << 48) |
+           ((u64)(buf[2]) << 40) | ((u64)(buf[3]) << 32) | 
+           ((u64)(buf[4] << 24) | ((u64)buf[5] << 16)  | ((u64)(buf[6] << 8)) 
+           | ((u64)buf[7]));
 }
