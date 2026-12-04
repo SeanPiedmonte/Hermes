@@ -45,10 +45,6 @@ i32 parse_add_message(u8 *buffer, u64 len, u64 offset, Message *msg) {
     msg->AddOrder.Shares           = be32_extract(&buffer[offset+9]);
     res = extract_stock(buffer, len, offset+13, msg->Stock);
     msg->AddOrder.Price = be32_extract(&buffer[offset+21]);
-    msg->AddOrder.Attribution[0] = buffer[offset+25];  
-    msg->AddOrder.Attribution[1] = buffer[offset+26];  
-    msg->AddOrder.Attribution[2] = buffer[offset+27];  
-    msg->AddOrder.Attribution[3] = buffer[offset+28];  
     return res;
 }
 
@@ -122,7 +118,6 @@ i32 process_message(u8 *buffer, u64 len, u64 *offset, Message *msg) {
               offset+=ITCH_HEADER_SIZE;*/
             msg->Type = ADD_ORDER_NO_MPID_ATTRIBUTION_MESSAGE;
             res = parse_add_message(buffer, len, *offset, msg);
-            //print_message(msg);
             (*offset) += ADD_ORDER_NO_MPID_SIZE;
             break;
         case ADD_ORDER_MPID_ATTRIBUTION_MESSAGE:
@@ -130,7 +125,10 @@ i32 process_message(u8 *buffer, u64 len, u64 *offset, Message *msg) {
               offset+=ITCH_HEADER_SIZE;*/
             msg->Type = ADD_ORDER_MPID_ATTRIBUTION_MESSAGE;
             res = parse_add_message(buffer, len, *offset, msg);
-            //print_message(msg);
+            msg->AddOrder.Attribution[0] = buffer[(*offset)+25];  
+            msg->AddOrder.Attribution[1] = buffer[(*offset)+26];  
+            msg->AddOrder.Attribution[2] = buffer[(*offset)+27];  
+            msg->AddOrder.Attribution[3] = buffer[(*offset)+28];  
             (*offset) += ADD_ORDER_MPID_SIZE;
             break;
         case ADD_ORDER_ORDER_EXECUTED_MESSAGE:
