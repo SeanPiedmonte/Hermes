@@ -40,6 +40,12 @@ i32 extract_stock(u8 *buffer, u64 len, u64 offset, u8 *stock) {
 
 i32 parse_add_message(u8 *buffer, u64 len, u64 offset, Message *msg) {
     i32 res = 0;
+    if (msg->Length != ADD_ORDER_NO_MPID_ATTRIBUTION_MESSAGE || 
+        msg->Length != ADD_ORDER_MPID_ATTRIBUTION_MESSAGE) {
+        res = ERROR_INVALID_MSG_LENGTH;
+        return res; 
+    }
+
     msg->AddOrder.OrderReferenceNumber = be64_extract(&buffer[offset]);
     msg->AddOrder.BuySellIndicator = buffer[offset+8];
     msg->AddOrder.Shares           = be32_extract(&buffer[offset+9]);
@@ -176,7 +182,7 @@ i32 process_message(u8 *buffer, u64 len, u64 *offset, Message *msg) {
             (*offset) += DIRECT_LISTING_WITH_CAPITAL_RAISE_MESSAGE_SIZE;
             break;
         default:
-            printf("Error Not a Correct Message\n");
+            (*offset) += msg->Length-ITCH_HEADER_SIZE;
     }
     return res;
 }
