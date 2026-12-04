@@ -1,4 +1,5 @@
 #include "Parser.h"
+#include "Error.h"
 #include "StockType.h"
 
 i32 parse_header(u8 *buffer, u64 len, u64 offset, Message *msg) {
@@ -80,6 +81,11 @@ i32 process_message(u8 *buffer, u64 len, u64 *offset, Message *msg) {
     
     switch (msg->Type) {
         case SYSTEM_EVENT_MESSAGE:
+            if ((*offset) > msg->Length-ITCH_HEADER_SIZE) {
+                res = ERROR_MESSAGE_OVERFLOW;
+                return res;
+            }
+            msg->EventCode = (SystemEvent)buffer[(*offset)];
             (*offset)++;
             printf("SYSTEM_EVENT_MESSAGE\n");
             break;
