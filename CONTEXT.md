@@ -3,7 +3,7 @@
 Handoff notes for switching between the Mac and the Linux box. Update the
 "Right now" and "Next steps" sections before you switch machines.
 
-Last updated: 2026-12-01 (Mac)
+Last updated: 2026-12-05 (Mac)
 
 ## Right now
 
@@ -53,6 +53,46 @@ fails only on side, which is the `print_message` bug below.
    `Length` with the spec size for each type, skip unknown types by `Length`.
 5. Run the full day and match 923,744,247 messages and the per-type counts in
    `data/fixtures/test_sets/MANIFEST.md`. ASan run on Linux.
+
+## Roadmap and GitHub issues
+
+Work is tracked as small GitHub issues, #65-#265, created 2026-12-05.
+
+- Labels `phase-0` to `phase-13` mark each issue's phase. `message-type` marks
+  the per-type decode and golden-test issues in Phase 0.
+- Phase 0 issue titles start with the plan week (`[W1]` to `[W8]`). Later
+  phases start with `[P1]` to `[P13]`.
+- Every phase ends with an interview-story issue and a gate issue. Don't start
+  the next phase until its gate issue is closed.
+- Phase 0's 13 skip-only types (H, Y, L, V, W, K, J, h, Q, B, I, N, O) share
+  one issue. The ten decoded types each have their own issue.
+
+### Phase 13: desktop frontend (added 2026-12-05, not in the Nov 13 PDF)
+
+A C++ desktop app that ties the whole system together in one window. Issues
+#244-#265.
+
+- **Stack:** Dear ImGui + ImPlot on GLFW and OpenGL 3 is the default, with Qt
+  as the alternative. #244 records the final choice in `notes/phase13.md`.
+- **Rule:** the UI never touches the hot path. It runs on its own thread and
+  reads snapshots the pipeline publishes (a seqlock or double buffer, with no
+  locks and no allocation on the pipeline side). It samples the book at
+  30-60 Hz, which is fine for display. Analytics stay in the pipeline.
+- **Panels can start early.** Stats, message browser, hex view and symbol
+  picker work once Phase 0/1 are done. The other panels follow the phase each
+  one needs:
+
+  | Panel | Needs |
+  |---|---|
+  | Depth ladder, best bid/ask chart, replay controls | Phase 2 |
+  | Feed health | Phase 4 |
+  | Latency | Phase 6 |
+  | Order entry | Phase 10 |
+  | Strategy, PnL, kill switch | Phase 11 |
+
+- **Gate (#265):** one window replays a file or follows the live feed and
+  shows the book, feed health, latency and PnL, with no measurable change in
+  pipeline p99.9 while it runs.
 
 ## Phase 0: what is left
 
