@@ -54,7 +54,7 @@
     - 32-bit: 2^32 - 1 | - 2^31    | 2^31 - 1 
 • Q12. What is the bit pattern 0xFFFF as an unsigned 16-bit value, and as a two's-complement 16-bit value?
     - 2^16-1 is the value of 0xFFFF as an unsigned 16-bit value
-    - 1 is the value of 0xFFFF as a signed 16-bit value. The formula for that is 2^16 - (value of unsigned so 0xFFFF would be 2^16-1).
+    - -1 is the value of 0xFFFF as a signed 16-bit value. The formula for that is 2^16 - (value of unsigned so 0xFFFF would be 2^16-1).
 • Q13. What do you get when you convert the signed value −1 to uint32_t? Explain why -1 < 0u evaluates to false.
     - -1 converts to the max value of an unsigned 32-bit integer: 0xFFFFFFFF = 2^32 - 1 = 4294967295
     - When C++ compares a signed int with an unsigned int it converts the signed one to unsigned first (usual arithmetic
