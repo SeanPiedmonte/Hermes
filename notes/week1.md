@@ -33,10 +33,27 @@
     - Byte order doesn't matter to the programmer themselves since the byte order is hidden behind constructs such as 
       integers or doubles. 
 • Q7. Treating each as 8 bits, evaluate 0x69 & 0x55, 0x69 | 0x55, 0x69 ^ 0x55 and ~0x69.
+    - 0x69 & 0x55 = 0110 1001 & 0101 0101 = 0100 0001
+    - 0x69 | 0x55 = 0110 1001 | 0101 0101 = 0111 1101
+    - 0x69 ^ 0x55 = 0110 1001 | 0101 0101 = 0011 1100
+    - ~0x69 = ~ 0110 1001 = 1001 0110
 • Q8. What is the difference between & and &&? What is 0x69 && 0x55?
+    - & checks individual bits wehre && checks all of the bits in the value being compared.
+    - The return value of 0x69 && 0x55 is 1
 • Q9. What is the difference between a logical and an arithmetic right shift? Which one does an unsigned type get? What happens in C++ if you shift by the type's full width or more?
+    - A logical shift fills in 0 to the most significant bits of a value when it is shifted vs an arithmetic shift that fills in the value of the sign
+      bit to the most significant bits of the value. So if the sign of the bit pattern is 1 then when you shift >> 2 the 2 most significant bits
+      will be filled with 1 and the same occurs for 0. 
+    - Unsigned is always a logical shift. 
+    - When you shift by the full width of the value then what occurs is undefined behavior. 
 • Q10. A 4-byte big-endian field has bytes b0 (most significant) to b3. Write the expression that combines them into one value, and say which shift each byte gets.
+    - b0 << 24 | b1 << 16 | b2 << 8 | b3
 • Q11. Give UMax, TMin and TMax for 16-bit and 32-bit integers.
+    -         UMax     | TMin      | TMax
+    - 16-bit: 2^16 - 1 | - 2^15    | 2^15 - 1
+    - 32-bit: 2^32 - 1 | - 2^31    | 2^31 - 1 
 • Q12. What is the bit pattern 0xFFFF as an unsigned 16-bit value, and as a two's-complement 16-bit value?
+    - 2^16-1 is the value of 0xFFFF as an unsigned 16-bit value
+    - 1 is the value of 0xFFFF as a signed 16-bit value. The formula for that is 2^16 - (value of unsigned so 0xFFFF would be 2^16-1).
 • Q13. What do you get when you convert the signed value −1 to uint32_t? Explain why -1 < 0u evaluates to false.
 • Q14. Every ITCH numeric field is unsigned. What would go wrong if a decoder read the share count into a signed int32_t?
