@@ -56,4 +56,10 @@
     - 2^16-1 is the value of 0xFFFF as an unsigned 16-bit value
     - 1 is the value of 0xFFFF as a signed 16-bit value. The formula for that is 2^16 - (value of unsigned so 0xFFFF would be 2^16-1).
 • Q13. What do you get when you convert the signed value −1 to uint32_t? Explain why -1 < 0u evaluates to false.
+    - -1 converts to the max value of an unsigned 32-bit integer: 0xFFFFFFFF = 2^32 - 1 = 4294967295
+    - When C++ compares a signed int with an unsigned int it converts the signed one to unsigned first (usual arithmetic
+      conversions). So -1 < 0u is really 4294967295u < 0u, which is false.
 • Q14. Every ITCH numeric field is unsigned. What would go wrong if a decoder read the share count into a signed int32_t?
+    - Any share count with the top bit set (2^31 = 2147483648 or more) would be read as a negative number.
+    - Shares and prices can never be below zero, so a negative value would be catastrophic when building an order book
+      (e.g. adding an order would subtract shares from a level, and comparisons against other sizes would go the wrong way).
