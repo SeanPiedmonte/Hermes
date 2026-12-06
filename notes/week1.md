@@ -32,3 +32,11 @@
       the cpu architecture's choice of byte ordering.
     - Byte order doesn't matter to the programmer themselves since the byte order is hidden behind constructs such as 
       integers or doubles. 
+• Q7. Treating each as 8 bits, evaluate 0x69 & 0x55, 0x69 | 0x55, 0x69 ^ 0x55 and ~0x69.
+• Q8. What is the difference between & and &&? What is 0x69 && 0x55?
+• Q9. What is the difference between a logical and an arithmetic right shift? Which one does an unsigned type get? What happens in C++ if you shift by the type's full width or more?
+• Q10. A 4-byte big-endian field has bytes b0 (most significant) to b3. Write the expression that combines them into one value, and say which shift each byte gets.
+• Q11. Give UMax, TMin and TMax for 16-bit and 32-bit integers.
+• Q12. What is the bit pattern 0xFFFF as an unsigned 16-bit value, and as a two's-complement 16-bit value?
+• Q13. What do you get when you convert the signed value −1 to uint32_t? Explain why -1 < 0u evaluates to false.
+• Q14. Every ITCH numeric field is unsigned. What would go wrong if a decoder read the share count into a signed int32_t?
