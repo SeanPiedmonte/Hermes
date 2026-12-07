@@ -107,3 +107,15 @@
     - The wall clock time is: 34,200,000,000,000 / 1,000,000,000 = 34,200 / 60 / 60 = 9.5 
       thus wall clock is 09:30.
     - 9:30 is the official opening time of the NASDAQ. So regular market hours begin 
+• W1. Hand Decode the add: 
+    0x41 00 0D 00 00 1F 1A CE D9 F0 00 00 00 00 00 00 00 00 2A 42 00 00 01 2C 41 41 50 4C 20 20 20 20 00 1C EA 58
+    - Add Order:
+        - Message Type: 0x41 or 'A'
+        - Stock Locate: 0x00 0D => 13
+        - Tracking Number: 0x00 00 => 0
+        - Timestamp: 0x1F 1A CE D9 F0 00 = 34,200,000,000,000 => 09:30:00
+        - Order Reference Number: 0x00 00 00 00 00 00 00 2A = 42
+        - Buy/Sell Indicator: 'B' or 0x42
+        - Shares: 0x00 00 01 2C => 300
+        - Stock: 0x41 41 50 4C 20 20 20 20 => 'AAPL    '
+        - Price: 0x00 1C EA 58 => 1895000 => 189.5000
