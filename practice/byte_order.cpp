@@ -24,7 +24,7 @@ void print_base(uint64_t v) {
 
 }
 
-unsigned char *show_bytes_ui32(uint32_t v) {
+void show_bytes_ui32(uint32_t v) {
   int i;
   unsigned char *u32 = (unsigned char *)(&v);
 
@@ -32,11 +32,9 @@ unsigned char *show_bytes_ui32(uint32_t v) {
     printf("%02x ", u32[i]);
   }
   printf("\n");
-
-  return u32;
 }
 
-unsigned char *show_bytes_ui64(uint64_t v) {
+void show_bytes_ui64(uint64_t v) {
   int i;
   unsigned char *u64 = (unsigned char *)(&v);
 
@@ -44,11 +42,9 @@ unsigned char *show_bytes_ui64(uint64_t v) {
     printf("%02x ", u64[i]);
   }
   printf("\n");
-
-  return u64;
 }
 
-unsigned char *show_bytes_f64(double v) {
+void show_bytes_f64(double v) {
   int i;
   unsigned char *f64 = (unsigned char *)(&v);
 
@@ -56,8 +52,6 @@ unsigned char *show_bytes_f64(double v) {
     printf("%02x ", f64[i]);
   }
   printf("\n");
-
-  return f64;
 }
 
 int main(void) {
