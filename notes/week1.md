@@ -63,3 +63,47 @@
     - Any share count with the top bit set (2^31 = 2147483648 or more) would be read as a negative number.
     - Shares and prices can never be below zero, so a negative value would be catastrophic when building an order book
       (e.g. adding an order would subtract shares from a level, and comparisons against other sizes would go the wrong way).
+• Q15. If b is a uint8_t, what is the type of b << 24? When b is 0x80 or larger and the result is assigned to a uint64_t, what value ends up in the top 32 bits, and why?
+    - it would get promoted to a int.
+    - 1000 0000 << 24 -> 1111 1111 1111 1111 1111 1111 1111 1111 1000 0000 0000 0000 0000 0000 0000 0000. 
+    - This is because when we have 1 in the sign bit of an int and the promotion to a 64 bit integer a sign extension 
+      is done. So the top 32 bits get filled with 1's. Now if the sign bit for a signed integer was 0 then the top 32
+      would be 0.
+• Q16. What does uint8_t x = 200 + 100; store? What rule decides that?
+    - 300 in binary is 1 0010 1100. So 0010 1100 gets stored which evaluates to 44. What happens is the narrowing of the
+      int type to an uint8_t . The rule is type downcasting or type narrowing. The actual math to get this is done as such
+      a MOD 2^n = b. Where a is the value you start with, n is the bit width of the destination integer and b is the remainder from 
+      the division done in the MOD. MOD is short for modulo. In our example this looks like 300 MOD 2^8 = 44
+• Q17. What is the difference between uint32_t, uint_least32_t and uint_fast32_t? Are the exact-width types guaranteed to exist?
+    - uint32_t is always a 32 bit integer
+    - uint_least32_t is a the smallest defined integer type with at least 32 bits. If the uint32_t exists on that cpu architecture then
+      that is the type uint_least32_t evaluates to
+    - uint_fast32_t is the fastest integer type with the minimum size of 32 bits.
+    - Exact widths are not guaranteed because it is dependent on cpu architecture.
+• Q18. There is no uint48_t. Which type will you store the ITCH timestamp in, and what must be true of its top 16 bits?
+    - it will have to be uint64_t and the top 16 bits will always be 0.
+• Q19. List the fields every ITCH message starts with, including each one's byte offset and size.
+    - Message type is 1 byte in byte 0.
+    - Stock Locate is 2 bytes in bytes 1-2.
+    - Tracking Number is 2 bytes in bytes 3-4.
+    - Timestamp is 6 bytes in bytes 5-10.
+• Q20. How many implied decimal places does Price(4) have? Encode $189.50 and $0.0001. What is the highest price Price(4) can represent?
+    - It has 4 implied decimal places.
+    - 189.50: 0000 0000 0001 1100 1110 1010 0101 1000 
+    - 0.0001: 0000 0000 0000 0000 0000 0000 0000 0001
+    - The itch5.0 spec says 200,000 but based on the fields the highest is 2^32 - 1 or 429496.7295 
+• Q21. How does the spec pad an Alpha field? Write the 8 bytes of the Stock field for "AAPL" in hex.
+    - The spec pads alpha fields with spaces on the right. So the stock ticker is left justified.
+    -   b0   b1   b2   b3   b4   b5   b6   b7
+         A    A    P    L  ' '  ' '  ' '  ' '
+      0x41 0x41 0x50 0x4c 0x20 0x20 0x20 0x20
+• Q22. What is the stock locate code? Why would a feed handler key its data on it rather than on the 8-byte symbol?
+    - Stock locate is an integer assigned to a specific stock, etf, or other security. The idea
+      is to allow for the receiver to build out a lookup table on the locate rather than using the 
+      stock ticker. 
+    - Integers are faster lookups for array indexing so the lookup table is much faster than trying to parse a 8 byte symbol.
+      Think 1 comparison vs 8.
+• Q23. Which wall-clock time is 34,200,000,000,000 ns after midnight, and why does that time matter on NASDAQ?
+    - The wall clock time is: 34,200,000,000,000 / 1,000,000,000 = 34,200 / 60 / 60 = 9.5 
+      thus wall clock is 09:30.
+    - 9:30 is the official opening time of the NASDAQ. So regular market hours begin 
