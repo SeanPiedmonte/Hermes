@@ -26,7 +26,7 @@ void print_base(uint64_t v) {
 
 void show_bytes_ui32(uint32_t v) {
   int i;
-  unsigned char *u32 = (unsigned char *)(&v);
+  const unsigned char *u32 = (const unsigned char *)(&v);
 
   for (i=0; i < 4; i++) { 
     printf("%02x ", u32[i]);
@@ -36,7 +36,7 @@ void show_bytes_ui32(uint32_t v) {
 
 void show_bytes_ui64(uint64_t v) {
   int i;
-  unsigned char *u64 = (unsigned char *)(&v);
+  const unsigned char *u64 = (const unsigned char *)(&v);
 
   for (i=0; i < 8; i++) { 
     printf("%02x ", u64[i]);
@@ -46,7 +46,7 @@ void show_bytes_ui64(uint64_t v) {
 
 void show_bytes_f64(double v) {
   int i;
-  unsigned char *f64 = (unsigned char *)(&v);
+  const unsigned char *f64 = (const unsigned char *)(&v);
 
   for (i=0; i < 8; i++) { 
     printf("%02x ", f64[i]);
