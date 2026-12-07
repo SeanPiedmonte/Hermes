@@ -26,46 +26,41 @@ void print_base(uint64_t v) {
 
 unsigned char *show_bytes_ui32(uint32_t v) {
   int i;
-  const unsigned char hex_digits[17] = "0123456789ABCDEF";
-  unsigned char *u32 = (unsigned char *)malloc(9);
+  unsigned char *u32 = (unsigned char *)(&v);
 
-  for (i=7; i >= 0; i--) { 
-    u32[i] = hex_digits[(v >> (i*4)) & 0xF];
+  for (i=0; i < 4; i++) { 
+    printf("%02x ", u32[i]);
   }
-  u32[8] = '\0';
+  printf("\n");
 
   return u32;
 }
 
 unsigned char *show_bytes_ui64(uint64_t v) {
   int i;
-  const unsigned char hex_digits[17] = "0123456789ABCDEF";
-  unsigned char *u32 = (unsigned char *)malloc(17);
+  unsigned char *u64 = (unsigned char *)(&v);
 
-  for (i=15; i >= 0; i--) { 
-    u32[i] = hex_digits[(v >> (i*4)) & 0xF];
+  for (i=0; i < 8; i++) { 
+    printf("%02x ", u64[i]);
   }
-  u32[16] = '\0';
+  printf("\n");
 
-  return u32;
+  return u64;
 }
 
 unsigned char *show_bytes_f64(double v) {
   int i;
-  uint64_t d_val = (uint64_t)v;
-  const unsigned char hex_digits[17] = "0123456789ABCDEF";
-  unsigned char *u32 = (unsigned char *)malloc(17);
+  unsigned char *f64 = (unsigned char *)(&v);
 
-  for (i=15; i >= 0; i--) { 
-    u32[i] = hex_digits[((long)v >> (i*4)) & 0xF];
+  for (i=0; i < 8; i++) { 
+    printf("%02x ", f64[i]);
   }
-  u32[16] = '\0';
+  printf("\n");
 
-  return u32;
+  return f64;
 }
 
 int main(void) {
-    unsigned char *res;
     uint32_t x = 0x12345678;
     uint64_t y = 0x1234567890123456;
     double   z = 155.0;
@@ -78,12 +73,15 @@ int main(void) {
         printf("CPU is Mixed Endian\n");
     }
 
-    res = show_bytes_ui32(x);
-    printf("RES UI32: %s\n", res);
+    printf("RES UI32: ");
+    show_bytes_ui32(x);
+    printf("\n");
 
-    res = show_bytes_ui64(y);
-    printf("RES UI64: %s\n", res);
+    printf("RES UI64: ");
+    show_bytes_ui64(y);
+    printf("\n");
 
-    res = show_bytes_f64(z);
-    printf("RES F64: %s\n", res);
+    printf("RES F64: ");
+    show_bytes_f64(z);
+    printf("\n");
 }
