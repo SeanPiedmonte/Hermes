@@ -119,3 +119,15 @@
         - Shares: 0x00 00 01 2C => 300
         - Stock: 0x41 41 50 4C 20 20 20 20 => 'AAPL    '
         - Price: 0x00 1C EA 58 => 1895000 => 189.5000
+
+C4. Sign Extension bug. (See practice/binary_encoding.cpp)
+    - Why does sign_conv_bug cause 0xFF to fill the top but the correct version does not?
+        - What is occurring here is the fact that whenever a left shift (<<) occurs
+          the promotion of type is to an int and since 0x80000000 has the two's complement
+          sign bit set. The promotion then conversion to a uint64_t causes the two's complement to
+          fill the upper 4 bytes of the now 8 byte integer. When we convert the 
+          buffer byte to a uint64_t then left shift, the value is now treated as
+          an unsigned integer which the two's complement bit does not cause the
+          upper 4 bytes to be filled with the value of the two's complement bit.
+    - The warning is the implicit conversion causes a change in the signedness. That comes from 
+      -Wsign-conversion clang++ flag.
