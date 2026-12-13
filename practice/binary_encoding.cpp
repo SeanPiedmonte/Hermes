@@ -11,8 +11,8 @@ static int g_failures = 0;
             printf("PASS  %-24s 0x%016llx\n", (label), a_);                                                       \
         } else {                                                                                                  \
             printf("FAIL  %-24s got 0x%016llx want 0x%016llx  (%s):(%d)\n", (label), a_, e_, __FILE__, __LINE__); \
+            g_failures++;                                                                                         \
         }                                                                                                         \
-        g_failures++;                                                                                             \
     } while(0)                                                                                                    
 
 uint64_t read_be32_bug(unsigned char *buffer) {
