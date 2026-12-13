@@ -5,8 +5,8 @@ static int g_failures = 0;
 
 #define CHECK_EQ_HEX(actual, expected, label)                                                                     \
     do {                                                                                                          \
-        uint64_t a_ = (uint64_t)actual;                                                                           \
-        uint64_t e_ = (uint64_t)expected;                                                                         \
+        uint64_t a_ = (uint64_t)(actual);                                                                           \
+        uint64_t e_ = (uint64_t)(expected);                                                                         \
         if (a_ == e_) {                                                                                           \
             printf("PASS  %-24s 0x%016llx\n", (label), a_);                                                       \
         } else {                                                                                                  \
@@ -29,11 +29,14 @@ int main(void) {
     uint64_t sign_conv_bug = read_be32_bug(buffer);
     uint64_t sign_conv = read_be32(buffer);
     
-    CHECK_EQ_HEX(sign_conv_bug, 0x80000000u, "bug: 0x80 00 00 00");
+    // Remove comment to enable to bugged case
+    //CHECK_EQ_HEX(sign_conv_bug, 0x80000000u, "bug: 0x80 00 00 00");
     CHECK_EQ_HEX(sign_conv, 0x80000000u, "fixed: 0x80 00 00 00");
 
-    printf("%llx\n", sign_conv_bug);
-    printf("%llx\n", sign_conv);
-    
+    if (g_failures) {
+        printf("TESTS FAILED: %d\n", g_failures);
+        return 1;
+    }
+
     return 0;
 }

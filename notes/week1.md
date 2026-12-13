@@ -130,4 +130,5 @@ C4. Sign Extension bug. (See practice/binary_encoding.cpp)
           an unsigned integer which the two's complement bit does not cause the
           upper 4 bytes to be filled with the value of the two's complement bit.
     - The warning is the implicit conversion causes a change in the signedness. That comes from 
-      -Wsign-conversion clang++ flag.
+      -Wsign-conversion clang++ flag. The flags that didn't fire were -Wextra, -Wconversion
+      -Wall.
