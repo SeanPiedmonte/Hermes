@@ -4,30 +4,18 @@
 
 static int g_failures = 0;
 
-#define TEST_FORMAT_PRICE(actual, expected, label)                                                       \
+#define TEST_STR_EQ(actual, expected, label)                                                       \
     do {                                                                                                 \
        const char *a_ = (actual);                                                                        \
        const char *e_ = (expected);                                                                      \
        if (strcmp(a_, e_) == 0) {                                                                        \
             printf("PASS  %-24s \"%s\"\n", (label), a_);                                                 \
        } else {                                                                                          \
-            printf("FAIL  %-24s got \"%s\" want \"%s\" (%s):(%d)", (label), a_, e_, __FILE__, __LINE__); \
+            printf("FAIL  %-24s got \"%s\" want \"%s\" (%s):(%d)\n", (label), a_, e_, __FILE__, __LINE__); \
             g_failures++;                                                                                \
        }                                                                                                 \
     } while(0)
     
-#define TEST_FORMAT_TIME(actual, expected, label) \
-    do { \
-        const char *a_ = (actual); \
-        const char *e_ = (expected); \
-        if (strcmp(a_, e_) == 0) { \
-            printf("PASS  %-24s \"%s\"\n", (label), a_); \
-        } else { \
-            printf("FAIL  %-24s got \"%s\" want \"%s\" (%s):(%d)", (label), a_, e_, __FILE__, __LINE__); \
-            g_failures++; \
-        } \
-    } while(0)
-
 int format_price(char *buffer, size_t len, uint32_t price) {
     if (buffer == NULL) {
         return 0;
@@ -58,8 +46,8 @@ int main(void) {
     format_price(price_buffer, 20, 0);
     format_time(time_buffer, 30, 0);
 
-    TEST_FORMAT_PRICE(price_buffer, "0.0000", "price zero case: ");
-    TEST_FORMAT_TIME(time_buffer, "00:00:00.000000000", "time zero case: ");
+    TEST_STR_EQ(price_buffer, "0.0000", "price zero case: ");
+    TEST_STR_EQ(time_buffer, "00:00:00.000000000", "time zero case: ");
     printf("\n");
     
     /*printf("%s\n", price_buffer);
@@ -69,8 +57,8 @@ int main(void) {
     format_price(price_buffer, 20, 1895000);
     format_time(time_buffer, 30, 34200000000000);
 
-    TEST_FORMAT_PRICE(price_buffer, "189.5000", "price base case: ");
-    TEST_FORMAT_TIME(time_buffer, "09:30:00.000000000", "time market open case:");
+    TEST_STR_EQ(price_buffer, "189.5000", "price base case: ");
+    TEST_STR_EQ(time_buffer, "09:30:00.000000000", "time market open case:");
     printf("\n");
 
     /*printf("%s\n", price_buffer);
@@ -80,8 +68,8 @@ int main(void) {
     format_price(price_buffer, 20, 2000000000);
     format_time(time_buffer, 30, 86400000000000);
 
-    TEST_FORMAT_PRICE(price_buffer, "200000.0000", "price max itch case: ");
-    TEST_FORMAT_TIME(time_buffer, "24:00:00.000000000", "time max hours case:");
+    TEST_STR_EQ(price_buffer, "200000.0000", "price max itch case: ");
+    TEST_STR_EQ(time_buffer, "24:00:00.000000000", "time max hours case:");
     printf("\n");
 
     /*printf("%s\n", price_buffer);
@@ -91,14 +79,25 @@ int main(void) {
     format_price(price_buffer, 20, UINT32_MAX);
     format_time(time_buffer, 30, UINT64_MAX);
 
-    TEST_FORMAT_PRICE(price_buffer, "429496.7295", "price UINT32_MAX case: ");
-    TEST_FORMAT_TIME(time_buffer, "5124095:34:33.709551615", "time UINT64_MAX hours case:");
+    TEST_STR_EQ(price_buffer, "429496.7295", "price UINT32_MAX case: ");
+    TEST_STR_EQ(time_buffer, "5124095:34:33.709551615", "time UINT64_MAX hours case:");
     printf("\n");
     
     /*printf("%s\n", price_buffer);
     printf("%s\n", time_buffer);
     printf("\n");*/
 
+    format_price(price_buffer, 20, 1890005);
+    format_time(time_buffer, 30, 1);
+
+    TEST_STR_EQ(price_buffer, "189.0005", "price leading zero frac:");
+    TEST_STR_EQ(time_buffer, "00:00:00.000000001", "time leading zero ns:");
+    printf("\n");
+
+    if (g_failures) {
+        printf("TESTS FAILED: %d\n", g_failures);
+        return 1;
+    }
 
     return 0;
 }
