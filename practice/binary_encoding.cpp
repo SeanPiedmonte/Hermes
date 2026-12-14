@@ -5,8 +5,8 @@ static int g_failures = 0;
 
 #define CHECK_EQ_HEX(actual, expected, label)                                                                     \
     do {                                                                                                          \
-        uint64_t a_ = (uint64_t)(actual);                                                                           \
-        uint64_t e_ = (uint64_t)(expected);                                                                         \
+        uint64_t a_ = (uint64_t)(actual);                                                                         \
+        uint64_t e_ = (uint64_t)(expected);                                                                       \
         if (a_ == e_) {                                                                                           \
             printf("PASS  %-24s 0x%016llx\n", (label), a_);                                                       \
         } else {                                                                                                  \
