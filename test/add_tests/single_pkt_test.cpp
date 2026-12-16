@@ -10,7 +10,7 @@
 #include <gtest/gtest.h>
 
 #define PKT_SIZE 1500
-#define FILENAME "/home/seanpiedmonte/hermes/data/fixtures/category/add_order.itch"
+#define FILENAME "/Users/seanpiedmonte/hermes/data/fixtures/category/add_order.itch"
 
 TEST(SINGLE_PKT_ADDS, SINGLE_PKT_ADD) {
     Result res = {Res,0,{0}};
@@ -18,7 +18,7 @@ TEST(SINGLE_PKT_ADDS, SINGLE_PKT_ADD) {
     Message msg[103];
 
     FILE *src_file = fopen(FILENAME, "rb"); 
-    EXPECT_EQ(!src_file, NULL); 
+    EXPECT_NE(src_file, nullptr); 
 
     Packet pkt = packetize(buffer, PKT_SIZE, pkt_buf, PKT_SIZE);
     EXPECT_EQ(process_pkt(pkt.buffer, pkt.size, msg, 103).error, res.error);
