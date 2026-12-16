@@ -1,3 +1,8 @@
 -std=c++23
+-Wall
+-Wextra
+-Wconversion
+-Wsign-conversion
 -Iinclude
 -Itools
+-isystem/opt/homebrew/include

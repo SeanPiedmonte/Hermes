@@ -6,34 +6,25 @@
 #include "Parser.h"
 #include "Reader.h"
 #include "stdio.h"
+#include "packetizer.h"
+#include <gtest/gtest.h>
 
 #define PKT_SIZE 1500
+#define FILENAME "/home/seanpiedmonte/hermes/data/fixtures/category/add_order.itch"
 
-int main(int argc, char** argv) {
-    i32 res = 0;
-    u8 buffer[PKT_SIZE];
-    if (argc < 2) {
-        printf("USAGE: ./single_add_test <filename>\n");
-        return 1;
-    }
+TEST(SINGLE_PKT_ADDS, SINGLE_PKT_ADD) {
+    Result res = {Res,0,{0}};
+    u8 buffer[PKT_SIZE], pkt_buf[PKT_SIZE];
+    Message msg[103];
 
-    FILE *src_file = fopen(argv[1], "r");
-    if (src_file == NULL) {
-        printf("Unable to open file\n");
-        return 2;
-    }
-    
-    res = read_to_memory_from_file(src_file, buffer, PKT_SIZE);
-    if (res) {
-        printf("Error reading from file\n");
-        return res;
-    }
-    
-    Message messages[103];
-    res = process_pkt(buffer, PKT_SIZE, messages, 103);
-    if (res) {
-        return res;
-    }
+    FILE *src_file = fopen(FILENAME, "rb"); 
+    EXPECT_EQ(!src_file, NULL); 
 
-    return 0;
+    Packet pkt = packetize(buffer, PKT_SIZE, pkt_buf, PKT_SIZE);
+    EXPECT_EQ(process_pkt(pkt.buffer, pkt.size, msg, 103).error, res.error);
+}
+
+int main(int argc, char **argv) {
+    testing::InitGoogleTest(&argc, argv);
+    return RUN_ALL_TESTS();
 }

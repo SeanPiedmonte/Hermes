@@ -41,7 +41,7 @@ i32 extract_stock(u8 *buffer, u64 len, u64 offset, u8 *stock) {
 
 i32 parse_add_message(u8 *buffer, u64 len, u64 offset, Message *msg) {
     i32 res = 0;
-    if (msg->Length != ADD_ORDER_NO_MPID_ATTRIBUTION_MESSAGE || 
+    if (msg->Length != ADD_ORDER_NO_MPID_ATTRIBUTION_MESSAGE && 
         msg->Length != ADD_ORDER_MPID_ATTRIBUTION_MESSAGE) {
         res = ERROR_INVALID_MSG_LENGTH;
         return res; 
