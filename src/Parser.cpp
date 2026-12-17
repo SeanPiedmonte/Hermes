@@ -5,6 +5,7 @@
 i32 parse_header(u8 *buffer, u64 len, u64 offset, Message *msg) {
     i32 res = 0;
     if (len - offset == 0 || offset + ITCH_HEADER_SIZE > len) {
+        printf("PARSE HEADER NEG HEADER ISSUE\n");
         res = ERROR_NEG_HEADER_LEN;
         return res;
     }
@@ -41,8 +42,9 @@ i32 extract_stock(u8 *buffer, u64 len, u64 offset, u8 *stock) {
 
 i32 parse_add_message(u8 *buffer, u64 len, u64 offset, Message *msg) {
     i32 res = 0;
-    if (msg->Length != ADD_ORDER_NO_MPID_ATTRIBUTION_MESSAGE && 
-        msg->Length != ADD_ORDER_MPID_ATTRIBUTION_MESSAGE) {
+    if (msg->Length-ITCH_HEADER_SIZE+2 != ADD_ORDER_NO_MPID_SIZE && 
+        msg->Length-ITCH_HEADER_SIZE+2 != ADD_ORDER_MPID_SIZE) {
+        printf("LENGTH: %d\n", msg->Length);
         res = ERROR_INVALID_MSG_LENGTH;
         return res; 
     }
@@ -58,7 +60,9 @@ i32 parse_add_message(u8 *buffer, u64 len, u64 offset, Message *msg) {
 Result process_pkt(u8 *buffer, u64 len, Message *msg, u64 msg_size) {
     Result res = {Res, 0, {0}};
     u64 msg_count = 0, offset = 0; 
+    i32 i = 0;
     while (offset < len && msg_count < msg_size) {
+        printf("Iteration: %d\n", i++);
         res.error = process_message(buffer, len, &offset, &msg[msg_count]);
         if (res.error) {
             return res;

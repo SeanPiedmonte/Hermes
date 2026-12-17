@@ -2,6 +2,7 @@
 * Single pkt add tests
 */
 
+#include "Protocol.h"
 #include "StockType.h"
 #include "Parser.h"
 #include "Reader.h"
@@ -19,9 +20,13 @@ TEST(SINGLE_PKT_ADDS, SINGLE_PKT_ADD) {
 
     FILE *src_file = fopen(FILENAME, "rb"); 
     EXPECT_NE(src_file, nullptr); 
-
+    
+    EXPECT_NE(read_to_memory_from_file(src_file, buffer, PKT_SIZE), 0);
     Packet pkt = packetize(buffer, PKT_SIZE, pkt_buf, PKT_SIZE);
-    EXPECT_EQ(process_pkt(pkt.buffer, pkt.size, msg, 103).error, res.error);
+
+    printf("PKT_SIZE: %llu\n", pkt.size);
+    EXPECT_EQ(res.error = process_pkt(pkt.buffer, pkt.size, msg, 103).error, 0);
+    printf("RESULT ERROR: %d\n", res.error);
 }
 
 int main(int argc, char **argv) {
