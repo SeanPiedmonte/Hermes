@@ -84,3 +84,4 @@ formatters
 hermes_tests
 update_byte
 test-data
+sign_traps

@@ -132,3 +132,9 @@ C4. Sign Extension bug. (See practice/binary_encoding.cpp)
     - The warning is the implicit conversion causes a change in the signedness. That comes from 
       -Wsign-conversion clang++ flag. The flags that didn't fire were -Wextra, -Wconversion
       -Wall.
+
+C6. Signed and Unsigned Traps
+- static_cast<uint32_t>(-1): The result will be UINT32_MAX
+- -1 < 0u: result is 0 or false
+- uint8_t(200 + 100): 44
+- int32_t(UINT32_MAX): -1
