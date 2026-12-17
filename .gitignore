@@ -82,3 +82,5 @@ byte_order
 binary_encoding
 formatters
 hermes_tests
+update_byte
+test-data
