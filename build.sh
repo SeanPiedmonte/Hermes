@@ -10,10 +10,15 @@ if [[ "$1" == "-practice" ]]; then
     out="$(basename "${2%.*}")"
     clang++ -std=c++23 -g -O0 -Wall -Wextra -Wconversion -Wsign-conversion "$2" -o "$out"
 elif [[ "$1" == "-test" ]]; then
-    # GoogleTest from Homebrew (brew install googletest). CMake replaces this in week 4 (#114).
+    # GoogleTest from Homebrew if present, otherwise from the compiler's default
+    # search paths (Linux packages). CMake replaces this in week 4 (#114).
+    gtest_flags=()
     gtest_prefix="$(brew --prefix 2>/dev/null)"
-    if [[ ! -f "$gtest_prefix/include/gtest/gtest.h" ]]; then
-        echo "GoogleTest not found under '$gtest_prefix'. Run: brew install googletest" >&2
+    if [[ -n "$gtest_prefix" && -f "$gtest_prefix/include/gtest/gtest.h" ]]; then
+        gtest_flags=(-isystem "$gtest_prefix/include" -L"$gtest_prefix/lib")
+    elif ! echo '#include <gtest/gtest.h>' | clang++ -std=c++23 -x c++ -fsyntax-only - 2>/dev/null; then
+        echo "GoogleTest not found (or clang++ can't compile it)." >&2
+        echo "Install it: brew install googletest (macOS), or your distro's gtest package (Linux)" >&2
         exit 1
     fi
     test_files=()
@@ -27,9 +32,9 @@ elif [[ "$1" == "-test" ]]; then
     src_files=()
     for f in src/*.cpp; do [[ "$f" != "src/Protocol.cpp" ]] && src_files+=("$f"); done
     clang++ -std=c++23 -g -O0 -Wall -Wextra -Wconversion -Wsign-conversion \
-        -isystem "$gtest_prefix/include" -Iinclude -Itools \
+        "${gtest_flags[@]}" -Iinclude -Itools \
         "${test_files[@]}" "${src_files[@]}" tools/*.cpp \
-        -L"$gtest_prefix/lib" -lgtest -lgtest_main -pthread \
+        -lgtest -lgtest_main -pthread \
         -o hermes_tests || exit 1
     ./hermes_tests
     exit $?
