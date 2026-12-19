@@ -11,12 +11,7 @@
 #include <gtest/gtest.h>
 
 #define PKT_SIZE 1500
-
-#ifdef __APPLE__
-    #define FILENAME "/Users/seanpiedmonte/hermes/data/fixtures/category/add_order.itch"
-#else
-    #define FILENAME "~/hermes/data/fixtures/category/add_order.itch"
-#endif
+#define FILENAME "data/fixtures/category/add_order.itch"
 
 TEST(SINGLE_PKT_ADDS, SINGLE_PKT_ADD) {
     Result res = {Res,0,{0}};
@@ -32,6 +27,8 @@ TEST(SINGLE_PKT_ADDS, SINGLE_PKT_ADD) {
     printf("PKT_SIZE: %lu\n", pkt.size);
     EXPECT_EQ(res.error = process_pkt(pkt.buffer, pkt.size, msg, 103).error, 0);
     printf("RESULT ERROR: %d\n", res.error);
+
+    fclose(src_file);
 }
 
 /*int main(int argc, char **argv) {

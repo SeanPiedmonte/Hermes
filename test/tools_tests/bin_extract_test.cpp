@@ -69,6 +69,36 @@ TEST(BE32_EXTRACT_TESTS, TEST_0x80_4TH_BYTE) {
     EXPECT_EQ(be32_extract(buf), 0x00000080);
 }
 
+TEST(BE48_EXTRACT_TESTS, TEST_ZERO_BYTES) {
+    uint8_t buf[8] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+
+    EXPECT_EQ(be48_extract(buf), 0x0000000000000000);
+}
+
+TEST(BE48_EXTRACT_TESTS, TEST_U48_MAX) {
+    uint8_t buf[8] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00};
+
+    EXPECT_EQ(be48_extract(buf), 0x0000FFFFFFFFFFFF);
+}
+
+TEST(BE48_EXTRACT_TESTS, TEST_SIMPLE_VALUE_CASE) {
+    uint8_t buf[8] = {0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x00, 0x00};
+
+    EXPECT_EQ(be48_extract(buf), 0x0000010203040506);
+}
+
+TEST(BE48_EXTRACT_TESTS, HIGH_BIT_SET_CASE) {
+    uint8_t buf[8] = {0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x00, 0x00};
+
+    EXPECT_EQ(be48_extract(buf), 0x0000808080808080);
+}
+
+TEST(BE48_EXTRACT_TESTS, TIMESTAMP_NS_CASE) {
+    uint8_t buf[8] = {0x4E, 0x94, 0x91, 0x4F, 0x00, 0x00, 0x00, 0x00};
+
+    EXPECT_EQ(be48_extract(buf), 0x00004E94914F0000);
+}
+
 /*int main(int argc, char **argv) {
     testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
