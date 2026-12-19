@@ -33,7 +33,7 @@ elif [[ "$1" == "-test" ]]; then
     for f in src/*.cpp; do [[ "$f" != "src/Protocol.cpp" ]] && src_files+=("$f"); done
     clang++ -std=c++23 -g -O0 -Wall -Wextra -Wconversion -Wsign-conversion \
         "${gtest_flags[@]}" -Iinclude -Itools \
-        "${test_files[@]}" "${src_files[@]}" tools/*.cpp \
+        "${test_files[@]}" "${src_files[@]}" tools/*.cpp test/test_main.cpp \
         -lgtest -lgtest_main -pthread \
         -o hermes_tests || exit 1
     ./hermes_tests

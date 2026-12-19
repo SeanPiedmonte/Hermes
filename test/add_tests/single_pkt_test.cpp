@@ -34,7 +34,7 @@ TEST(SINGLE_PKT_ADDS, SINGLE_PKT_ADD) {
     printf("RESULT ERROR: %d\n", res.error);
 }
 
-int main(int argc, char **argv) {
+/*int main(int argc, char **argv) {
     testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
-}
+}*/

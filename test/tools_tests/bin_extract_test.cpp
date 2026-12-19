@@ -64,12 +64,12 @@ TEST(BE32_EXTRACT_TESTS, TEST_0x80_3RD_BYTE) {
 }
 
 TEST(BE32_EXTRACT_TESTS, TEST_0x80_4TH_BYTE) {
-    uint8_t buf[4] = {0x00, 0x00, 0x80, 0x80};
+    uint8_t buf[4] = {0x00, 0x00, 0x00, 0x80};
 
     EXPECT_EQ(be32_extract(buf), 0x00000080);
 }
 
-int main(int argc, char **argv) {
+/*int main(int argc, char **argv) {
     testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
-}
+}*/
