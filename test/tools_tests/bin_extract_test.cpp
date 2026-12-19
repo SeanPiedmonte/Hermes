@@ -99,7 +99,26 @@ TEST(BE48_EXTRACT_TESTS, TIMESTAMP_NS_CASE) {
     EXPECT_EQ(be48_extract(buf), 0x00004E94914F0000);
 }
 
-/*int main(int argc, char **argv) {
-    testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}*/
+TEST(BE64_EXTRACT_TESTS, TEST_ZERO_BYTES) {
+    uint8_t buf[8] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+
+    EXPECT_EQ(be64_extract(buf), 0x0000000000000000);
+}
+
+TEST(BE64_EXTRACT_TESTS, TEST_U64_MAX) {
+    uint8_t buf[8] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
+
+    EXPECT_EQ(be64_extract(buf), 0xFFFFFFFFFFFFFFFF);
+}
+
+TEST(BE64_EXTRACT_TESTS, TEST_SIMPLE_VALUE_CASE) {
+    uint8_t buf[8] = {0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08};
+
+    EXPECT_EQ(be64_extract(buf), 0x0102030405060708);
+}
+
+TEST(BE64_EXTRACT_TESTS, HIGH_BIT_SET_CASE) {
+    uint8_t buf[8] = {0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80};
+
+    EXPECT_EQ(be64_extract(buf), 0x8080808080808080);
+}
