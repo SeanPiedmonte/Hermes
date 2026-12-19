@@ -31,7 +31,7 @@ elif [[ "$1" == "-test" ]]; then
     # clash with gtest_main, and it pulls in tools/packetizer (test-only feeder).
     src_files=()
     for f in src/*.cpp; do [[ "$f" != "src/Protocol.cpp" ]] && src_files+=("$f"); done
-    clang++ -std=c++23 -g -O0 -Wall -Wextra -Wconversion -Wsign-conversion \
+    clang++ -std=c++23 -fsanitize=undefined -g -O0 -Wall -Wextra -Wconversion -Wsign-conversion \
         "${gtest_flags[@]}" -Iinclude -Itools \
         "${test_files[@]}" "${src_files[@]}" tools/*.cpp test/test_main.cpp \
         -lgtest -lgtest_main -pthread \
@@ -39,7 +39,7 @@ elif [[ "$1" == "-test" ]]; then
     ./hermes_tests
     exit $?
 elif [[ "$1" == "debug" ]]; then
-    clang++ -std=c++23 -g -O0 -Wall -Wextra -Wconversion -Wsign-conversion -Iinclude -Itools tools/*.cpp src/*.cpp -o hermes
+    clang++ -fsanitize=undefined -std=c++23 -g -O0 -Wall -Wextra -Wconversion -Wsign-conversion -Iinclude -Itools tools/*.cpp src/*.cpp -o hermes
 else
-    clang++ -std=c++23 -Wall -Wextra -Wconversion -Wsign-conversion -Iinclude -Itools tools/*.cpp src/*.cpp -o hermes
+    clang++ -fsanitize=undefined -std=c++23 -Wall -Wextra -Wconversion -Wsign-conversion -Iinclude -Itools tools/*.cpp src/*.cpp -o hermes
 fi
