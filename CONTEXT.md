@@ -3,7 +3,7 @@
 Handoff notes for switching between the Mac and the Linux box. Update the
 "Right now" and "Next steps" sections before you switch machines.
 
-Last updated: 2026-12-05 (Mac)
+Last updated: 2026-12-20 (Mac)
 
 ## Right now
 
@@ -102,11 +102,11 @@ done when all six exit boxes are ticked.
 ### Exit boxes
 
 - [ ] **A full sample day decodes end to end with zero sanitizer errors.**
-  Loop handles the whole file and test sets pass under UBSan. Left: run the
-  29 GB file; ASan run on Linux (ASan hangs on this Mac).
-- [ ] **Per-type counts match an independent parser exactly.** Matches on all
-  test sets. Left: full-day run against 923,744,247 total and the per-type
-  table in `data/fixtures/test_sets/MANIFEST.md`; a `stats` command to print it.
+  Full day decodes under UBSan with no errors (2026-12-20, see Full-day run).
+  Left: ASan run on Linux (ASan hangs on this Mac).
+- [x] **Per-type counts match an independent parser exactly.** Full day
+  matches all 23 types and the 923,744,247 total (#79, 2026-12-20). A `stats`
+  command (Weeks 7-8) will replace the end-of-run count table.
 - [ ] **Counting-allocator test proves zero heap allocations** in steady-state
   decoding. Code uses only stack buffers, but there is no test.
 - [ ] **Messages per second measured in a Release build and recorded.**
@@ -121,7 +121,7 @@ done when all six exit boxes are ticked.
 - **Week 1 (bits, `read_be*`): mostly done.** Left: unit tests for
   `be16/32/48/64_extract` (see Next steps 1).
 - **Week 2 (frame the file, per-type counts, clean error on truncation):
-  mostly done.** Left: full-day count. File truncation is out of scope (the
+  done.** Full-day count matches (#79). File truncation is out of scope (the
   packetizer is a test harness); the decoder's length-past-buffer check covers
   the malformed-input case.
 - **Week 3 (all ten types into structs, validation, golden tests): 2 of 10.**
@@ -161,6 +161,47 @@ done when all six exit boxes are ticked.
   comparing output (see Build and test).
 - `tools/check_counts.py` lumps A and F together because the printed labels
   are the same; split it once `print_message` labels them apart.
+
+## Full-day run (Mac, 2026-12-20, UBSan) - issue #79
+
+Code at `827b602`, built with plain `./build.sh` (UBSan, no `-O` flag, so
+`-O0`), run as `/usr/bin/time -l ./hermes data/S121225-v50.txt`. Output is
+only the `print_message_counts` table (per-message printing is commented out).
+
+- **Machine:** MacBook Air, Apple M2, 8 GB RAM, macOS 26.6.2, Apple clang 17.0.0.
+- **Input:** `S121225-v50.txt`, 29,388,234,703 bytes, 923,744,247 messages.
+- **Run time:** 125.44 s wall (117.43 s user, 5.74 s sys). About 7.36 M
+  msgs/sec and 234 MB/s. This is an unoptimized UBSan build, not the Phase 0
+  Release-build number.
+- **Memory:** 3.4 MB max RSS, 2.8 MB peak footprint.
+- **Result:** exit 0, no UBSan errors. All 23 per-type counts match
+  `data/fixtures/test_sets/MANIFEST.md` exactly, and they sum to 923,744,247.
+
+| Type | Hermes | Manifest |
+|---|---|---|
+| S | 6 | 6 |
+| R | 12,137 | 12,137 |
+| H | 12,344 | 12,344 |
+| Y | 12,645 | 12,645 |
+| L | 271,780 | 271,780 |
+| V | 1 | 1 |
+| W | 0 | 0 |
+| K | 3 | 3 |
+| J | 170 | 170 |
+| h | 0 | 0 |
+| A | 326,961,520 | 326,961,520 |
+| F | 3,659,468 | 3,659,468 |
+| E | 16,892,741 | 16,892,741 |
+| C | 533,097 | 533,097 |
+| X | 13,171,185 | 13,171,185 |
+| D | 316,558,570 | 316,558,570 |
+| U | 232,182,245 | 232,182,245 |
+| P | 7,453,788 | 7,453,788 |
+| Q | 24,364 | 24,364 |
+| B | 0 | 0 |
+| I | 5,998,183 | 5,998,183 |
+| N | 0 | 0 |
+| O | 0 | 0 |
 
 ## Last test results (Mac, 2026-12-01, UBSan)
 
