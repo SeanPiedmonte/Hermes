@@ -151,7 +151,7 @@ int main(int argc, char **argv) {
 
             pos+=pkt.size;
             while (i < res.msg_count) {
-                print_message(&(msg[i]));
+                //print_message(&(msg[i]));
                 i++;
             }
             i = 0;

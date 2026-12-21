@@ -5,7 +5,7 @@
 i32 parse_header(u8 *buffer, u64 len, u64 offset, Message *msg) {
     i32 res = 0;
     if (len - offset == 0 || offset + ITCH_HEADER_SIZE > len) {
-        printf("PARSE HEADER NEG HEADER ISSUE\n");
+        ////("PARSE HEADER NEG HEADER ISSUE\n");
         res = ERROR_NEG_HEADER_LEN;
         return res;
     }
@@ -44,7 +44,7 @@ i32 parse_add_message(u8 *buffer, u64 len, u64 offset, Message *msg) {
     i32 res = 0;
     if (msg->Length-ITCH_HEADER_SIZE+2 != ADD_ORDER_NO_MPID_SIZE && 
         msg->Length-ITCH_HEADER_SIZE+2 != ADD_ORDER_MPID_SIZE) {
-        printf("LENGTH: %d\n", msg->Length);
+        ////("LENGTH: %d\n", msg->Length);
         res = ERROR_INVALID_MSG_LENGTH;
         return res; 
     }
@@ -62,7 +62,7 @@ Result process_pkt(u8 *buffer, u64 len, Message *msg, u64 msg_size) {
     u64 msg_count = 0, offset = 0; 
     i32 i = 0;
     while (offset < len && msg_count < msg_size) {
-        printf("Iteration: %d\n", i++);
+        ////("Iteration: %d\n", i++);
         res.error = process_message(buffer, len, &offset, &msg[msg_count]);
         if (res.error) {
             return res;
@@ -92,51 +92,51 @@ i32 process_message(u8 *buffer, u64 len, u64 *offset, Message *msg) {
             }
             msg->EventCode = (SystemEvent)buffer[(*offset)];
             (*offset)++;
-            printf("SYSTEM_EVENT_MESSAGE\n");
+            ////("SYSTEM_EVENT_MESSAGE\n");
             break;
         case STOCK_DIRECTORY_MESSAGE:
             message_type_count[STOCK_DIRECTORY_MESSAGE]++;
             (*offset) += STOCK_DIRECTORY_MESSAGE_SIZE;
-            printf("STOCK_DIRECTORY_MESSAGE\n");
+            ////("STOCK_DIRECTORY_MESSAGE\n");
             break;
         case STOCK_TRADING_ACTION_MESSAGE:
             message_type_count[STOCK_TRADING_ACTION_MESSAGE]++;
             (*offset) += STOCK_TRADING_ACTION_MESSAGE_SIZE;
-            printf("STOCK_TRADING_ACTION_MESSAGE\n");
+            ////("STOCK_TRADING_ACTION_MESSAGE\n");
             break;
         case REG_SHO_SHORT_SALE_PRICE_TEST_RESTRICTED_INDICATOR:
             message_type_count[REG_SHO_SHORT_SALE_PRICE_TEST_RESTRICTED_INDICATOR]++;
             (*offset) += REG_SHO_SHORT_SALE_PRICE_TEST_RESTRICTED_INDICATOR_SIZE;
-            printf("REG_SHO_SHORT_SALE_PRICE_TEST_RESTRICTED_INDICATOR\n");
+            ////("REG_SHO_SHORT_SALE_PRICE_TEST_RESTRICTED_INDICATOR\n");
             break;
         case MARKET_PARTICIPANT_POSITION_MESSAGE:
             message_type_count[MARKET_PARTICIPANT_POSITION_MESSAGE]++;
-            printf("MARKET_PARTICIPANT_POSITION_MESSAGE\n");
+            //("MARKET_PARTICIPANT_POSITION_MESSAGE\n");
             (*offset) += MARKET_PARTICIPANT_POSITION_MESSAGE_SIZE;
             break;
         case MARKET_WIDE_CIRCUIT_BREAKER_DECLINE_LEVEL_MESSAGE:
             message_type_count[MARKET_WIDE_CIRCUIT_BREAKER_DECLINE_LEVEL_MESSAGE]++;
-            printf("MARKET_WIDE_CIRCUIT_BREAKER_DECLINE_LEVEL_MESSAGE\n");
+            //("MARKET_WIDE_CIRCUIT_BREAKER_DECLINE_LEVEL_MESSAGE\n");
             (*offset) += MARKET_WIDE_CIRCUIT_BREAKER_DECLINE_LEVEL_MESSAGE_SIZE;
             break;
         case MARKET_WIDE_CIRCUIT_BREAKER_STATUS_MESSAGE:
             message_type_count[MARKET_WIDE_CIRCUIT_BREAKER_STATUS_MESSAGE]++;
-            printf("MARKET_WIDE_CIRCUIT_BREAKER_STATUS_MESSAGE\n");
+            //("MARKET_WIDE_CIRCUIT_BREAKER_STATUS_MESSAGE\n");
             (*offset) += MARKET_WIDE_CIRCUIT_BREAKER_STATUS_MESSAGE_SIZE;
             break;
         case QUOTING_PERIOD_UPDATE:
             message_type_count[QUOTING_PERIOD_UPDATE]++;
-            printf("QUOTING_PERIOD_UPDATE\n");
+            //("QUOTING_PERIOD_UPDATE\n");
             (*offset) += QUOTING_PERIOD_UPDATE_SIZE;
             break;
         case LULD_AUCTION_COLLAR:
             message_type_count[LULD_AUCTION_COLLAR]++;
-            printf("LULD_AUCTION_COLLAR\n");
+            //("LULD_AUCTION_COLLAR\n");
             (*offset) += LULD_AUCTION_COLLAR_SIZE;
             break;
         case OPERATIONAL_HALT:
             message_type_count[OPERATIONAL_HALT]++;
-            printf("OPERATIONAL_HALT\n");
+            //("OPERATIONAL_HALT\n");
             (*offset) += OPERATIONAL_HALT_SIZE;
             break;
         case ADD_ORDER_NO_MPID_ATTRIBUTION_MESSAGE:
@@ -148,7 +148,7 @@ i32 process_message(u8 *buffer, u64 len, u64 *offset, Message *msg) {
             (*offset) += ADD_ORDER_NO_MPID_SIZE;
             break;
         case ADD_ORDER_MPID_ATTRIBUTION_MESSAGE:
-            message_type_count[ADD_ORDER_NO_MPID_ATTRIBUTION_MESSAGE]++;
+            message_type_count[ADD_ORDER_MPID_ATTRIBUTION_MESSAGE]++;
             /*res = parse_header(buffer, len, offset, msg);
               offset+=ITCH_HEADER_SIZE;*/
             msg->Type = ADD_ORDER_MPID_ATTRIBUTION_MESSAGE;
@@ -161,57 +161,57 @@ i32 process_message(u8 *buffer, u64 len, u64 *offset, Message *msg) {
             break;
         case ADD_ORDER_ORDER_EXECUTED_MESSAGE:
             message_type_count[ADD_ORDER_ORDER_EXECUTED_MESSAGE]++;
-            printf("ADD_ORDER_ORDER_EXECUTED_MESSAGE\n");
+            //("ADD_ORDER_ORDER_EXECUTED_MESSAGE\n");
             (*offset) += ADD_ORDER_ORDER_EXECUTED_MESSAGE_SIZE;
             break;
         case ADD_ORDER_ORDER_EXECUTED_WITH_PRICE_MESSAGE:
             message_type_count[ADD_ORDER_ORDER_EXECUTED_WITH_PRICE_MESSAGE]++;
-            printf("ADD_ORDER_ORDER_EXECUTED_WITH_PRICE_MESSAGE\n");
+            //("ADD_ORDER_ORDER_EXECUTED_WITH_PRICE_MESSAGE\n");
             (*offset) += ADD_ORDER_ORDER_EXECUTED_WITH_MESSAGE_SIZE;
             break;
         case ORDER_CANCEL_MESSAGE:
             message_type_count[ORDER_CANCEL_MESSAGE]++;
-            printf("ORDER_CANCEL_MESSAGE\n");
+            //("ORDER_CANCEL_MESSAGE\n");
             (*offset) += ORDER_CANCEL_MESSAGE_SIZE;
             break;
         case ORDER_DELETE_MESSAGE:
             message_type_count[ORDER_DELETE_MESSAGE]++;
-            printf("ORDER_DELETE_MESSAGE\n");
+            //("ORDER_DELETE_MESSAGE\n");
             (*offset) += ORDER_DELETE_MESSAGE_SIZE;
             break;
         case ORDER_REPLACE_MESSAGE:
             message_type_count[ORDER_REPLACE_MESSAGE]++;
-            printf("ORDER_REPLACE_MESSAGE\n");
+            //("ORDER_REPLACE_MESSAGE\n");
             (*offset) += ORDER_REPLACE_MESSAGE_SIZE;
             break;
         case TRADE_MESSAGE:
             message_type_count[TRADE_MESSAGE]++;
-            printf("TRADE_MESSAGE\n");
+            //("TRADE_MESSAGE\n");
             (*offset) += TRADE_MESSAGE_SIZE;
             break;
         case CROSS_TRADE_MESSAGE:
             message_type_count[CROSS_TRADE_MESSAGE]++;
-            printf("CROSS_TRADE_MESSAGE\n");
+            //("CROSS_TRADE_MESSAGE\n");
             (*offset) += CROSS_TRADE_MESSAGE_SIZE;
             break;
         case BROKEN_TRADE_MESSAGE:
             message_type_count[BROKEN_TRADE_MESSAGE]++;
-            printf("BROKEN_TRADE_MESSAGE\n");
+            //("BROKEN_TRADE_MESSAGE\n");
             (*offset) += BROKEN_TRADE_MESSAGE_SIZE;
             break;
         case NOII_MESSAGE:
             message_type_count[NOII_MESSAGE]++;
-            printf("NOII_MESSAGE\n");
+            //("NOII_MESSAGE\n");
             (*offset) += NOII_MESSAGE_SIZE;
             break;
         case RETAIL_INTEREST_MESSAGE:
             message_type_count[RETAIL_INTEREST_MESSAGE]++;
-            printf("RETAIL_INTEREST_MESSAGE\n");
+            //("RETAIL_INTEREST_MESSAGE\n");
             (*offset) += RETAIL_INTEREST_MESSAGE_SIZE;
             break;
         case DIRECT_LISTING_WITH_CAPITAL_RAISE_MESSAGE:
             message_type_count[DIRECT_LISTING_WITH_CAPITAL_RAISE_MESSAGE]++;
-            printf("DIRECT_LISTING_WITH_CAPITAL_RAISE_MESSAGE\n");
+            //("DIRECT_LISTING_WITH_CAPITAL_RAISE_MESSAGE\n");
             (*offset) += DIRECT_LISTING_WITH_CAPITAL_RAISE_MESSAGE_SIZE;
             break;
         default:
