@@ -37,4 +37,5 @@ i32 parse_add_message(u8 *buffer, i32 len, u64 offset, Message *msg);
 i32 parse_header(u8 *buffer, u64 len, u64 offset, Message *msg);
 i32 extract_stock(u8 *buffer, u64 len, u64 offset, u8 *stock);
 
+extern u64 message_type_count[256];
 #endif

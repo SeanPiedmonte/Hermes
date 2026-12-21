@@ -73,6 +73,32 @@ void print_message(Message *msg) {
     }
 }
 
+void print_message_counts(void) {
+            printf("SYSTEM_EVENT_MESSAGE: %llu\n", message_type_count[SYSTEM_EVENT_MESSAGE]);
+            printf("STOCK_DIRECTORY_MESSAGE: %llu\n", message_type_count[STOCK_DIRECTORY_MESSAGE]);
+            printf("STOCK_TRADING_ACTION_MESSAGE: %llu\n", message_type_count[STOCK_TRADING_ACTION_MESSAGE]);
+            printf("REG_SHO_SHORT_SALE_PRICE_TEST_RESTRICTED_INDICATOR: %llu\n", message_type_count[REG_SHO_SHORT_SALE_PRICE_TEST_RESTRICTED_INDICATOR]);
+            printf("MARKET_PARTICIPANT_POSITION_MESSAGE: %llu\n", message_type_count[MARKET_PARTICIPANT_POSITION_MESSAGE]);
+            printf("MARKET_WIDE_CIRCUIT_BREAKER_DECLINE_LEVEL_MESSAGE: %llu\n", message_type_count[MARKET_WIDE_CIRCUIT_BREAKER_DECLINE_LEVEL_MESSAGE]);
+            printf("MARKET_WIDE_CIRCUIT_BREAKER_STATUS_MESSAGE: %llu\n", message_type_count[MARKET_WIDE_CIRCUIT_BREAKER_STATUS_MESSAGE]);
+            printf("QUOTING_PERIOD_UPDATE: %llu\n", message_type_count[QUOTING_PERIOD_UPDATE]);
+            printf("LULD_AUCTION_COLLAR: %llu\n", message_type_count[LULD_AUCTION_COLLAR]);
+            printf("OPERATIONAL_HALT: %llu\n", message_type_count[OPERATIONAL_HALT]);
+            printf("ADD_ORDER_NO_MPID_ATTRIBUTION_MESSAGE: %llu\n", message_type_count[ADD_ORDER_NO_MPID_ATTRIBUTION_MESSAGE]);
+            printf("ADD_ORDER_MPID_ATTRIBUTION_MESSAGE: %llu\n", message_type_count[ADD_ORDER_MPID_ATTRIBUTION_MESSAGE]);
+            printf("ADD_ORDER_ORDER_EXECUTED_MESSAGE: %llu\n", message_type_count[ADD_ORDER_ORDER_EXECUTED_MESSAGE]);
+            printf("ADD_ORDER_ORDER_EXECUTED_WITH_PRICE_MESSAGE: %llu\n", message_type_count[ADD_ORDER_ORDER_EXECUTED_WITH_PRICE_MESSAGE]);
+            printf("ORDER_CANCEL_MESSAGE: %llu\n", message_type_count[ORDER_CANCEL_MESSAGE]);
+            printf("ORDER_DELETE_MESSAGE: %llu\n", message_type_count[ORDER_DELETE_MESSAGE]);
+            printf("ORDER_REPLACE_MESSAGE: %llu\n", message_type_count[ORDER_REPLACE_MESSAGE]);
+            printf("TRADE_MESSAGE: %llu\n", message_type_count[TRADE_MESSAGE]);
+            printf("CROSS_TRADE_MESSAGE: %llu\n", message_type_count[CROSS_TRADE_MESSAGE]);
+            printf("BROKEN_TRADE_MESSAGE: %llu\n", message_type_count[BROKEN_TRADE_MESSAGE]);
+            printf("NOII_MESSAGE: %llu\n", message_type_count[NOII_MESSAGE]);
+            printf("RETAIL_INTEREST_MESSAGE: %llu\n", message_type_count[RETAIL_INTEREST_MESSAGE]);
+            printf("DIRECT_LISTING_WITH_CAPITAL_RAISE_MESSAGE: %llu\n", message_type_count[DIRECT_LISTING_WITH_CAPITAL_RAISE_MESSAGE]);
+}
+
 Message zero_msg(void) {
     Message msg = {
         .TrackingNumber = 0,
@@ -135,4 +161,5 @@ int main(int argc, char **argv) {
         pos = 0;
     } while (filled);
     
+    print_message_counts();
 }
