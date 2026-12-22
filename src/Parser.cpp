@@ -140,6 +140,7 @@ i32 process_message(u8 *buffer, u64 len, u64 *offset, Message *msg) {
             (*offset) += OPERATIONAL_HALT_SIZE;
             break;
         case ADD_ORDER_NO_MPID_ATTRIBUTION_MESSAGE:
+            printf("add no mpid\n");
             message_type_count[ADD_ORDER_NO_MPID_ATTRIBUTION_MESSAGE]++;
             /*res = parse_header(buffer, len, offset, msg);
               offset+=ITCH_HEADER_SIZE;*/
@@ -148,6 +149,7 @@ i32 process_message(u8 *buffer, u64 len, u64 *offset, Message *msg) {
             (*offset) += ADD_ORDER_NO_MPID_SIZE;
             break;
         case ADD_ORDER_MPID_ATTRIBUTION_MESSAGE:
+            printf("add mpid\n");
             message_type_count[ADD_ORDER_MPID_ATTRIBUTION_MESSAGE]++;
             /*res = parse_header(buffer, len, offset, msg);
               offset+=ITCH_HEADER_SIZE;*/
@@ -215,7 +217,8 @@ i32 process_message(u8 *buffer, u64 len, u64 *offset, Message *msg) {
             (*offset) += DIRECT_LISTING_WITH_CAPITAL_RAISE_MESSAGE_SIZE;
             break;
         default:
-            (*offset) += msg->Length-ITCH_HEADER_SIZE;
+            printf("default\n");
+            (*offset) += msg->Length-ITCH_HEADER_SIZE+2;
     }
     return res;
 }
